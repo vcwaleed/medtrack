@@ -1,0 +1,16 @@
+{
+  "name": "MedTrack — Doctors & Lab Tests",
+  "short_name": "MedTrack",
+  "description": "Book doctor appointments and diagnostic lab tests in minutes.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#062A33",
+  "theme_color": "#062A33",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
