@@ -49,7 +49,7 @@ export const categories: Category[] = [
   { slug: "dental", name: "Dental", specialty: "Dental Surgeon", tagline: "Teeth & gums", icon: "smile" },
   { slug: "eye-care", name: "Eye Care", specialty: "Ophthalmologist", tagline: "Vision & cataract", icon: "eye" },
   { slug: "general-physician", name: "General Physician", specialty: "General Physician", tagline: "Everyday illness", icon: "stethoscope" },
-  { slug: "lab-tests", name: "Lab Tests", specialty: "", tagline: "Reports in hours", icon: "flask", href: "/treatments" },
+  { slug: "lab-tests", name: "Lab Tests", specialty: "", tagline: "Reports in hours", icon: "flask", href: "/treatments?selected=lab-tests" },
 ];
 
 export const categoryHref = (category: Category) =>

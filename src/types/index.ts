@@ -54,6 +54,11 @@ export interface Treatment {
 export interface CartItem {
   treatmentId: string;
   qty: number;
+  /** Chosen in the add-to-cart sheet; optional for carts saved before it existed. */
+  dateLabel?: string;
+  timeSlot?: string;
+  branchSlug?: string;
+  collection?: string;
 }
 
 export type BookingStatus = "upcoming" | "completed" | "cancelled";

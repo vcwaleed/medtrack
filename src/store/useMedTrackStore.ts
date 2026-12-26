@@ -14,7 +14,11 @@ interface MedTrackState {
   toast: string | null;
   toggleFavoriteDoctor: (slug: string) => void;
   toggleFavoriteTreatment: (id: string) => void;
-  addToCart: (treatmentId: string, name: string) => void;
+  addToCart: (
+    treatmentId: string,
+    name: string,
+    options?: { qty?: number; dateLabel?: string; timeSlot?: string; branchSlug?: string; collection?: string },
+  ) => void;
   setCartQty: (treatmentId: string, qty: number) => void;
   removeFromCart: (treatmentId: string) => void;
   clearCart: () => void;
@@ -51,13 +55,18 @@ export const useMedTrackStore = create<MedTrackState>()(
         set((s) => ({ favoriteDoctorSlugs: toggle(s.favoriteDoctorSlugs, slug) })),
       toggleFavoriteTreatment: (id) =>
         set((s) => ({ favoriteTreatmentIds: toggle(s.favoriteTreatmentIds, id) })),
-      addToCart: (treatmentId, name) =>
+      addToCart: (treatmentId, name, options) =>
         set((s) => {
+          const qty = options?.qty ?? 1;
           const existing = s.cart.find((i) => i.treatmentId === treatmentId);
           return {
             cart: existing
-              ? s.cart.map((i) => (i.treatmentId === treatmentId ? { ...i, qty: i.qty + 1 } : i))
-              : [...s.cart, { treatmentId, qty: 1 }],
+              ? s.cart.map((i) =>
+                  i.treatmentId === treatmentId
+                    ? { ...i, qty: i.qty + qty, dateLabel: options?.dateLabel ?? i.dateLabel, timeSlot: options?.timeSlot ?? i.timeSlot, branchSlug: options?.branchSlug ?? i.branchSlug, collection: options?.collection ?? i.collection }
+                    : i,
+                )
+              : [...s.cart, { treatmentId, qty, dateLabel: options?.dateLabel, timeSlot: options?.timeSlot, branchSlug: options?.branchSlug, collection: options?.collection }],
             toast: `${name} added to cart`,
           };
         }),

@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { CalendarClock, CheckCircle2, MapPin, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { branches, getTreatment, timeSlots } from "@/data/mock";
 import { formatPkr, nextDays, uid } from "@/lib/format";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { EmptyState, PageHeader, inputClass, labelClass } from "@/components/ui/shared";
+import { confirmButtonStyle } from "@/components/ui/AddToCartSheet";
 
 export default function CartPage() {
   const router = useRouter();
@@ -36,23 +37,26 @@ export default function CartPage() {
   const checkout = () => {
     if (!patientName.trim()) return setError("Please enter the patient name.");
     if (phone.replace(/\D/g, "").length < 10) return setError("Please enter a valid phone number.");
-    const branch = branches.find((b) => b.slug === branchSlug);
     addBookings(
-      items.map((i) => ({
+      items.map((i) => {
+        const itemBranchSlug = i.branchSlug ?? branchSlug;
+        const branch = branches.find((b) => b.slug === itemBranchSlug);
+        return {
         id: uid(),
         kind: "treatment" as const,
         title: i.qty > 1 ? `${i.treatment!.name} × ${i.qty}` : i.treatment!.name,
         subtitle: `${i.treatment!.category} · ${branch?.name ?? ""}`,
-        branchSlug,
-        dateLabel,
-        timeSlot,
-        visitType: collection,
+        branchSlug: itemBranchSlug,
+        dateLabel: i.dateLabel ?? dateLabel,
+        timeSlot: i.timeSlot ?? timeSlot,
+        visitType: i.collection ?? collection,
         pricePkr: i.treatment!.pricePkr * i.qty,
         patientName: patientName.trim(),
         status: "upcoming" as const,
         reportStatus: i.treatment!.turnaround,
         createdAt: new Date().toISOString(),
-      })),
+        };
+      }),
       `Order confirmed — ${items.length} test${items.length > 1 ? "s" : ""} booked for ${dateLabel}, ${timeSlot}`,
     );
     clearCart();
@@ -79,7 +83,7 @@ export default function CartPage() {
       ) : (
         <div className="space-y-4 px-4 pt-4">
           <div className="space-y-3">
-            {items.map(({ treatment, qty }) => (
+            {items.map(({ treatment, qty, dateLabel: itemDate, timeSlot: itemTime, branchSlug: itemBranch, collection: itemCollection }) => (
               <article key={treatment!.id} className="card-shadow rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -87,6 +91,21 @@ export default function CartPage() {
                     <p className="mt-0.5 text-[12px] font-semibold text-slate-500">
                       {treatment!.category} · {treatment!.turnaround}
                     </p>
+                    {(itemDate || itemBranch) && (
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-bold text-brand-dark">
+                        {itemDate && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-mint-soft px-2 py-0.5 ring-1 ring-emerald-100">
+                            <CalendarClock className="h-3.5 w-3.5" /> {itemDate} · {itemTime}
+                          </span>
+                        )}
+                        {itemBranch && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2 py-0.5 ring-1 ring-teal-900/5">
+                            <MapPin className="h-3.5 w-3.5" />
+                            {branches.find((b) => b.slug === itemBranch)?.name} · {itemCollection}
+                          </span>
+                        )}
+                      </p>
+                    )}
                   </div>
                   <button
                     onClick={() => removeFromCart(treatment!.id)}
@@ -226,7 +245,8 @@ export default function CartPage() {
             <div style={{ bottom: 84 }} className="sticky bottom-[5.25rem] z-30">
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"
+                style={confirmButtonStyle}
+                className="flex w-full items-center justify-center gap-2 rounded-full text-[15px] font-extrabold text-white transition active:scale-[0.98]"
               >
                 <CheckCircle2 className="h-5 w-5" /> Confirm Order · {formatPkr(total)}
               </button>

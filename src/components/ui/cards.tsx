@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   Activity, ArrowRight, Baby, BadgeCheck, Bone, Brain, Building2, CalendarClock, Clock,
-  Droplet, Eye, FlaskConical, HeartPulse, Home, MapPin, Plus, ScanLine,
+  Droplet, Eye, FlaskConical, HeartPulse, Home, MapPin, Navigation, Phone, Plus, ScanLine,
   ShoppingCart, Smile, Sparkles, Star, Stethoscope, Syringe, Venus, Waves,
 } from "lucide-react";
 import type { Branch, Category, Doctor, Treatment } from "@/types";
@@ -11,6 +12,7 @@ import { branchNames, categoryHref, doctorsInCategory } from "@/data/mock";
 import { formatPkr } from "@/lib/format";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { DoctorPhoto, FavoriteButton, Rating } from "./shared";
+import { AddToCartSheet } from "./AddToCartSheet";
 
 const treatmentIcons: Record<string, typeof Droplet> = {
   droplet: Droplet, scan: ScanLine, smile: Smile, home: Home,
@@ -130,40 +132,87 @@ export function CategorySeeAllCapsule({ total }: { total: number }) {
 }
 
 export function BranchCard({ branch }: { branch: Branch }) {
+  const actionClass =
+    "inline-flex flex-1 items-center justify-center gap-1.5 rounded-full text-[12.5px] font-extrabold transition active:scale-95";
   return (
-    <Link href={`/locations/${branch.slug}`} style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]">
-      <div className="flex items-start gap-3">
-        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white shadow-md shadow-brand/25">
-          <Building2 className="h-6 w-6" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h3 className="truncate font-extrabold tracking-tight text-ink">{branch.name}</h3>
-            {branch.flagship && (
-              <span className="shrink-0 rounded-full bg-warm-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-orange-700">Flagship</span>
-            )}
+    <article
+      style={{ borderRadius: 26 }}
+      className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition"
+    >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-mint to-warm" />
+      <Link href={`/locations/${branch.slug}`} className="block p-4 pb-3 pt-5 active:opacity-90">
+        <div className="flex items-start gap-3">
+          <span
+            style={{ width: 52, height: 52, minWidth: 52, minHeight: 52, borderRadius: 18 }}
+            className="grid shrink-0 place-items-center bg-gradient-to-br from-deep via-deep-2 to-brand text-white shadow-md shadow-brand/30"
+          >
+            <Building2 className="h-6 w-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h3 className="truncate font-extrabold tracking-tight text-ink">{branch.name}</h3>
+              {branch.flagship && (
+                <span className="shrink-0 rounded-full bg-warm px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">Flagship</span>
+              )}
+              {branch.open24x7 && (
+                <span className="shrink-0 rounded-full bg-mint-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-brand-dark ring-1 ring-emerald-100">24/7</span>
+              )}
+            </div>
+            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
+              <span className="min-w-0 truncate">{branch.area}</span>
+              <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-[11px] font-extrabold text-brand-dark ring-1 ring-teal-900/5">
+                {branch.distanceKm} km
+              </span>
+            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Rating value={branch.rating} reviews={branch.reviews} />
+              <span className={`inline-flex items-center gap-1 text-[12px] font-bold ${branch.isOpen ? "text-emerald-600" : "text-rose-500"}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${branch.isOpen ? "bg-emerald-500" : "bg-rose-500"}`} />
+                {branch.isOpen ? "Open Now" : "Closed"}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-500">
+                <Clock className="h-3.5 w-3.5" /> {branch.timing}
+              </span>
+            </div>
           </div>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-slate-500">
-            <MapPin className="h-3.5 w-3.5 shrink-0" /> {branch.area} · {branch.distanceKm} km away
-          </p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Rating value={branch.rating} reviews={branch.reviews} />
-            <span className={`inline-flex items-center gap-1 text-[12px] font-bold ${branch.isOpen ? "text-emerald-600" : "text-rose-500"}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${branch.isOpen ? "bg-emerald-500" : "bg-rose-500"}`} />
-              {branch.isOpen ? "Open Now" : "Closed"}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-500">
-              <Clock className="h-3.5 w-3.5" /> {branch.timing}
-            </span>
-          </div>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-brand-dark ring-1 ring-teal-900/5">
+            <ArrowRight className="h-4.5 w-4.5" />
+          </span>
         </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {branch.services.slice(0, 4).map((service) => (
+            <span key={service} className="rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-bold text-brand-dark ring-1 ring-emerald-100/60">{service}</span>
+          ))}
+          {branch.services.length > 4 && (
+            <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-500 ring-1 ring-teal-900/5">
+              +{branch.services.length - 4} more
+            </span>
+          )}
+        </div>
+      </Link>
+      <div className="flex gap-2 border-t border-dashed border-teal-900/10 px-4 py-3">
+        <a href={`tel:${branch.phone}`} style={{ height: 38, borderRadius: 999 }} className={`${actionClass} bg-surface text-ink ring-1 ring-teal-900/10`}>
+          <Phone className="h-4 w-4 text-brand" /> Call
+        </a>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`MedTrack Hospital ${branch.address}`)}`}
+          target="_blank"
+          rel="noreferrer"
+          style={{ height: 38, borderRadius: 999 }}
+          className={`${actionClass} bg-surface text-ink ring-1 ring-teal-900/10`}
+        >
+          <Navigation className="h-4 w-4 text-brand" /> Directions
+        </a>
+        <Link
+          href={`/locations/${branch.slug}`}
+          style={{ height: 38, borderRadius: 999, background: "linear-gradient(135deg, #059669 0%, #07957f 55%, #056857 100%)" }}
+          className={`${actionClass} text-white shadow-md shadow-brand/30`}
+        >
+          View Branch
+        </Link>
       </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {branch.services.slice(0, 5).map((s) => (
-          <span key={s} className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-600 ring-1 ring-teal-900/5">{s}</span>
-        ))}
-      </div>
-    </Link>
+    </article>
   );
 }
 
@@ -223,12 +272,13 @@ export function DoctorRow({ doctor }: { doctor: Doctor }) {
 export function TreatmentCard({ treatment }: { treatment: Treatment }) {
   const favorite = useMedTrackStore((s) => s.favoriteTreatmentIds.includes(treatment.id));
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteTreatment);
-  const addToCart = useMedTrackStore((s) => s.addToCart);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const inCart = useMedTrackStore((s) => s.cart.find((i) => i.treatmentId === treatment.id)?.qty ?? 0);
   const Icon = treatmentIcons[treatment.icon] ?? Droplet;
   const discount = treatment.originalPricePkr && treatment.originalPricePkr > treatment.pricePkr
     ? Math.round((1 - treatment.pricePkr / treatment.originalPricePkr) * 100) : 0;
   return (
+    <>
     <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
       <div className={`flex items-center gap-3 px-4 pb-3 pt-4 ${treatmentSoft[treatment.icon] ?? "bg-teal-50"}`}>
         <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-md ${treatmentTints[treatment.icon] ?? "from-teal-400 to-emerald-500"}`}>
@@ -257,11 +307,13 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
             </>
           )}
         </p>
-        <button onClick={() => addToCart(treatment.id, treatment.name)} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95">
+        <button onClick={() => setSheetOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95">
           {inCart > 0 ? <ShoppingCart className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {inCart > 0 ? `In Cart (${inCart})` : "Add to Cart"}
         </button>
       </div>
     </article>
+    {sheetOpen && <AddToCartSheet treatment={treatment} onClose={() => setSheetOpen(false)} />}
+    </>
   );
 }
