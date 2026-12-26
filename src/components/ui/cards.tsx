@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   Activity, ArrowRight, Baby, BadgeCheck, Bone, Brain, Building2, CalendarClock, Clock,
-  Droplet, Eye, FlaskConical, HeartPulse, Home, MapPin, Plus, ScanLine,
+  Droplet, Eye, FlaskConical, HeartPulse, Home, MapPin, Navigation, Phone, Plus, ScanLine,
   ShoppingCart, Smile, Sparkles, Star, Stethoscope, Syringe, Venus, Waves,
 } from "lucide-react";
 import type { Branch, Category, Doctor, Treatment } from "@/types";
@@ -11,6 +11,7 @@ import { branchNames, categoryHref, doctorsInCategory } from "@/data/mock";
 import { formatPkr } from "@/lib/format";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { DoctorPhoto, FavoriteButton, Rating } from "./shared";
+import { t } from "@/i18n";
 
 const treatmentIcons: Record<string, typeof Droplet> = {
   droplet: Droplet, scan: ScanLine, smile: Smile, home: Home,
@@ -58,7 +59,9 @@ export function CategoryTile({ category, wide = false }: { category: Category; w
   const count = doctorsInCategory(category).length;
   const tint = categoryTints[category.icon] ?? "bg-teal-50 text-teal-600 ring-teal-100";
   const countLabel =
-    count > 0 ? `${count} doctor${count === 1 ? "" : "s"}` : category.tagline;
+    count > 0
+      ? t(count === 1 ? "common.doctorCountOne" : "common.doctorCountMany", { count })
+      : category.tagline;
 
   if (wide) {
     return (
@@ -75,7 +78,9 @@ export function CategoryTile({ category, wide = false }: { category: Category; w
             {category.name}
           </span>
           <span className="mt-0.5 block truncate text-[12px] font-medium text-slate-500">
-            {count > 0 ? `${countLabel} available · ${category.tagline}` : `${category.tagline} · Book in minutes`}
+            {count > 0
+              ? t("categories.availableLine", { countLabel, tagline: category.tagline })
+              : t("categories.taglineLine", { tagline: category.tagline, bookInMinutes: t("categories.bookInMinutes") })}
           </span>
         </span>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-brand-dark ring-1 ring-teal-900/5 transition group-hover:bg-mint-soft">
@@ -106,20 +111,21 @@ export function CategoryTile({ category, wide = false }: { category: Category; w
   );
 }
 
-/** Final capsule in the home categories scroll row, linking to /categories. */
+/** Final capsule in the home categories scroll row. "See all" goes
+ *  straight to the doctors page, as the user asked. */
 export function CategorySeeAllCapsule({ total }: { total: number }) {
   return (
     <Link
-      href="/categories"
+      href="/doctors"
       style={{ height: 52, minHeight: 52, borderRadius: 999 }}
       className="group inline-flex h-[52px] shrink-0 snap-start items-center gap-2.5 rounded-full bg-deep py-1.5 pl-4 pr-1.5 text-white shadow-md shadow-deep/25 transition active:scale-[0.97]"
     >
       <span>
         <span className="block whitespace-nowrap text-[13.5px] font-extrabold leading-tight tracking-tight">
-          See all
+          {t("common.seeAll")}
         </span>
         <span className="block whitespace-nowrap text-[11px] font-medium leading-tight text-teal-100/80">
-          {total} categories
+          {t("categories.seeAllCount", { count: total })}
         </span>
       </span>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/15">
@@ -130,53 +136,100 @@ export function CategorySeeAllCapsule({ total }: { total: number }) {
 }
 
 export function BranchCard({ branch }: { branch: Branch }) {
+  const actionClass =
+    "inline-flex flex-1 items-center justify-center gap-1.5 rounded-full text-[12px] font-extrabold transition active:scale-95";
   return (
-    <Link href={`/locations/${branch.slug}`} style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]">
-      <div className="flex items-start gap-3">
-        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white shadow-md shadow-brand/25">
-          <Building2 className="h-6 w-6" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h3 className="truncate font-extrabold tracking-tight text-ink">{branch.name}</h3>
-            {branch.flagship && (
-              <span className="shrink-0 rounded-full bg-warm-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-orange-700">Flagship</span>
-            )}
+    <article
+      style={{ borderRadius: 22 }}
+      className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-teal-900/5 transition"
+    >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-mint to-warm" />
+      <Link href={`/locations/${branch.slug}`} className="block px-3.5 pb-2.5 pt-3.5 active:opacity-90">
+        <div className="flex items-center gap-3">
+          <span
+            style={{ width: 44, height: 44, minWidth: 44, minHeight: 44, borderRadius: 15 }}
+            className="grid shrink-0 place-items-center bg-gradient-to-br from-deep via-deep-2 to-brand text-white shadow-md shadow-brand/30"
+          >
+            <Building2 className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h3 className="truncate text-[15px] font-extrabold tracking-tight text-ink">{branch.name}</h3>
+              {branch.flagship && (
+                <span className="shrink-0 rounded-full bg-warm px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white">{t("locations.flagship")}</span>
+              )}
+              {branch.open24x7 && (
+                <span className="shrink-0 rounded-full bg-mint-soft px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-brand-dark ring-1 ring-emerald-100">{t("locations.open24x7")}</span>
+              )}
+            </div>
+            <p className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-slate-500">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
+              <span className="truncate">{branch.area}</span>
+            </p>
           </div>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-slate-500">
-            <MapPin className="h-3.5 w-3.5 shrink-0" /> {branch.area} · {branch.distanceKm} km away
-          </p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Rating value={branch.rating} reviews={branch.reviews} />
-            <span className={`inline-flex items-center gap-1 text-[12px] font-bold ${branch.isOpen ? "text-emerald-600" : "text-rose-500"}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${branch.isOpen ? "bg-emerald-500" : "bg-rose-500"}`} />
-              {branch.isOpen ? "Open Now" : "Closed"}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-500">
-              <Clock className="h-3.5 w-3.5" /> {branch.timing}
-            </span>
-          </div>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface text-brand-dark ring-1 ring-teal-900/5">
+            <ArrowRight className="h-4 w-4" />
+          </span>
         </div>
+        <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-semibold text-slate-500">
+          <Rating value={branch.rating} reviews={branch.reviews} />
+          <span aria-hidden="true">·</span>
+          <span>{t("common.distanceKm", { distance: branch.distanceKm })}</span>
+          <span aria-hidden="true">·</span>
+          <span className={`inline-flex items-center gap-1 font-bold ${branch.isOpen ? "text-emerald-600" : "text-rose-500"}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${branch.isOpen ? "bg-emerald-500" : "bg-rose-500"}`} />
+            {branch.isOpen ? t("locations.openNow") : t("locations.closed")}
+          </span>
+          <span className="inline-flex items-center gap-1 font-medium">
+            <Clock className="h-3.5 w-3.5" /> {branch.timing}
+          </span>
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {branch.services.slice(0, 2).map((service) => (
+            <span key={service} className="rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-brand-dark ring-1 ring-emerald-100/60">{service}</span>
+          ))}
+          {branch.services.length > 2 && (
+            <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-bold text-slate-500 ring-1 ring-teal-900/5">
+              {t("common.moreCount", { count: branch.services.length - 2 })}
+            </span>
+          )}
+        </div>
+      </Link>
+      <div className="flex gap-2 border-t border-dashed border-teal-900/10 px-3.5 py-2.5">
+        <a href={`tel:${branch.phone}`} style={{ height: 34, borderRadius: 999 }} className={`${actionClass} bg-surface text-ink ring-1 ring-teal-900/10`}>
+          <Phone className="h-3.5 w-3.5 text-brand" /> {t("locations.call")}
+        </a>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t("locations.mapsQuery", { address: branch.address }))}`}
+          target="_blank"
+          rel="noreferrer"
+          style={{ height: 34, borderRadius: 999 }}
+          className={`${actionClass} bg-surface text-ink ring-1 ring-teal-900/10`}
+        >
+          <Navigation className="h-3.5 w-3.5 text-brand" /> {t("locations.directions")}
+        </a>
+        <Link
+          href={`/locations/${branch.slug}`}
+          style={{ height: 34, borderRadius: 999, background: "linear-gradient(135deg, #059669 0%, #07957f 55%, #056857 100%)" }}
+          className={`${actionClass} text-white shadow-md shadow-brand/30`}
+        >
+          {t("locations.view")}
+        </Link>
       </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {branch.services.slice(0, 5).map((s) => (
-          <span key={s} className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-600 ring-1 ring-teal-900/5">{s}</span>
-        ))}
-      </div>
-    </Link>
+    </article>
   );
 }
 
 export function DoctorRow({ doctor }: { doctor: Doctor }) {
   const favorite = useMedTrackStore((s) => s.favoriteDoctorSlugs.includes(doctor.slug));
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteDoctor);
-  const availableToday = doctor.nextSlot.toLowerCase().startsWith("today");
+  const availableToday = doctor.nextSlot.toLowerCase().startsWith(t("common.today").toLowerCase());
   return (
     <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand to-mint" />
       <div className="p-4 pl-5">
         <div className="flex items-start gap-3.5">
-          <Link href={`/doctors/${doctor.slug}`} aria-label={`View ${doctor.name}`} className="relative shrink-0">
+          <Link href={`/doctors/${doctor.slug}`} aria-label={t("common.viewItem", { name: doctor.name })} className="relative shrink-0">
             <DoctorPhoto photoUrl={doctor.photoUrl} initials={doctor.initials} avatarClass={doctor.avatarClass} name={doctor.name} size={76} className="ring-4 ring-mint-soft" />
             <span aria-hidden="true" className={`absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full ring-2 ring-white ${availableToday ? "bg-emerald-500" : "bg-amber-400"}`} />
           </Link>
@@ -193,26 +246,26 @@ export function DoctorRow({ doctor }: { doctor: Doctor }) {
                 <span className="font-medium text-slate-400">({doctor.reviews})</span>
               </span>
               <span aria-hidden="true">·</span>
-              <span>{doctor.experienceYears} yrs exp</span>
+              <span>{t("common.yearsExperience", { years: doctor.experienceYears })}</span>
             </p>
             <p className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-slate-500">
               <MapPin className="h-3.5 w-3.5 shrink-0" /> {branchNames(doctor)}
             </p>
           </div>
-          <FavoriteButton active={favorite} label={`${favorite ? "Remove" : "Save"} ${doctor.name}`} onToggle={() => toggleFavorite(doctor.slug)} />
+          <FavoriteButton active={favorite} label={t(favorite ? "common.removeItem" : "common.saveItem", { name: doctor.name })} onToggle={() => toggleFavorite(doctor.slug)} />
         </div>
         <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-dashed border-teal-900/10 pt-3">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-100">
               <CalendarClock className="h-3.5 w-3.5" />
-              {availableToday ? "Available Today" : doctor.nextSlot}
+              {availableToday ? t("doctors.availableToday") : doctor.nextSlot}
             </p>
             <p className="mt-1 text-[12px] text-slate-500">
-              Fee <span className="text-[15px] font-extrabold text-ink">{formatPkr(doctor.feePkr)}</span>
+              {t("doctors.fee")} <span className="text-[15px] font-extrabold text-ink">{formatPkr(doctor.feePkr)}</span>
             </p>
           </div>
           <Link href={`/book/${doctor.slug}`} className="shrink-0 rounded-full bg-gradient-to-r from-warm to-orange-400 px-4 py-2 text-[13px] font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95">
-            Book Now
+            {t("doctors.bookNow")}
           </Link>
         </div>
       </div>
@@ -223,7 +276,6 @@ export function DoctorRow({ doctor }: { doctor: Doctor }) {
 export function TreatmentCard({ treatment }: { treatment: Treatment }) {
   const favorite = useMedTrackStore((s) => s.favoriteTreatmentIds.includes(treatment.id));
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteTreatment);
-  const addToCart = useMedTrackStore((s) => s.addToCart);
   const inCart = useMedTrackStore((s) => s.cart.find((i) => i.treatmentId === treatment.id)?.qty ?? 0);
   const Icon = treatmentIcons[treatment.icon] ?? Droplet;
   const discount = treatment.originalPricePkr && treatment.originalPricePkr > treatment.pricePkr
@@ -241,9 +293,9 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1.5">
-          <FavoriteButton active={favorite} label={`${favorite ? "Remove" : "Save"} ${treatment.name}`} onToggle={() => toggleFavorite(treatment.id)} />
+          <FavoriteButton active={favorite} label={t(favorite ? "common.removeItem" : "common.saveItem", { name: treatment.name })} onToggle={() => toggleFavorite(treatment.id)} />
           {treatment.popular && (
-            <span className="rounded-full bg-deep px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">Popular</span>
+            <span className="rounded-full bg-deep px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">{t("treatments.popular")}</span>
           )}
         </div>
       </div>
@@ -253,14 +305,14 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
           {discount > 0 && (
             <>
               <span className="ml-1.5 text-[12px] font-semibold text-slate-400 line-through">{formatPkr(treatment.originalPricePkr!)}</span>
-              <span className="ml-1.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-100">{discount}% off</span>
+              <span className="ml-1.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-100">{t("common.offPercent", { percent: discount })}</span>
             </>
           )}
         </p>
-        <button onClick={() => addToCart(treatment.id, treatment.name)} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95">
+        <Link href={`/treatments/${treatment.id}/add`} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95">
           {inCart > 0 ? <ShoppingCart className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          {inCart > 0 ? `In Cart (${inCart})` : "Add to Cart"}
-        </button>
+          {inCart > 0 ? t("treatments.inCart", { count: inCart }) : t("treatments.addToCart")}
+        </Link>
       </div>
     </article>
   );

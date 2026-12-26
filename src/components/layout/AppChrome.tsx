@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CheckCircle2, Download, HeartPulse, WifiOff, X } from "lucide-react";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
+import { t } from "@/i18n";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -23,10 +24,11 @@ export function Splash() {
           <HeartPulse className="h-10 w-10" />
         </span>
         <p className="text-2xl font-extrabold tracking-tight text-white">
-          Med<span className="text-mint">Track</span>
+          {t("common.brandFirst")}
+          <span className="text-mint">{t("common.brandSecond")}</span>
         </p>
         <p className="-mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-100/70">
-          Hospital · Lahore
+          {t("splash.subtitle")}
         </p>
         <div className="w-44 space-y-2">
           <div className="skeleton h-2.5 rounded-full" />
@@ -47,10 +49,10 @@ export function Toast() {
   }, [toast, clearToast]);
   if (!toast) return null;
   return (
-    <div style={{ width: "calc(100% - 2rem)", maxWidth: 398, zIndex: 60 }} className="animate-toast fixed bottom-24 left-1/2 z-[60] flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 text-sm font-medium text-white shadow-xl ring-1 ring-white/10">
+    <div style={{ width: "calc(100% - 2rem)", maxWidth: 398, zIndex: 60 }} className="animate-toast fixed bottom-6 left-1/2 z-[60] flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 text-sm font-medium text-white shadow-xl ring-1 ring-white/10">
       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" />
       <p className="flex-1 leading-snug">{toast}</p>
-      <button onClick={clearToast} aria-label="Dismiss" className="text-slate-400 transition hover:text-white">
+      <button onClick={clearToast} aria-label={t("common.dismiss")} className="text-slate-400 transition hover:text-white">
         <X className="h-4 w-4" />
       </button>
     </div>
@@ -72,7 +74,7 @@ export function OfflineBanner() {
   return (
     <div className="flex items-center justify-center gap-2 bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-800">
       <WifiOff className="h-4 w-4 shrink-0" />
-      You are offline — saved favorites, cart and bookings are still available.
+      {t("offline.message")}
     </div>
   );
 }
@@ -102,7 +104,7 @@ export function InstallBanner() {
   };
   const install = async () => {
     if (!promptEvent) {
-      showToast("To install: open your browser menu and tap “Add to Home Screen”.");
+      showToast(t("install.toast"));
       return;
     }
     await promptEvent.prompt();
@@ -118,15 +120,15 @@ export function InstallBanner() {
           <Download className="h-5 w-5" />
         </span>
         <p className="flex-1 text-sm leading-snug text-slate-700">
-          <span className="font-extrabold text-ink">Install MedTrack</span> for faster booking.
+          <span className="font-extrabold text-ink">{t("install.title")}</span> {t("install.message")}
         </p>
         <button
           onClick={install}
           className="shrink-0 rounded-full bg-deep px-4 py-2 text-sm font-extrabold text-white shadow-md shadow-deep/20 transition active:scale-[0.98]"
         >
-          Install App
+          {t("install.button")}
         </button>
-        <button onClick={dismiss} aria-label="Dismiss install banner" className="shrink-0 text-slate-400 transition hover:text-slate-700">
+        <button onClick={dismiss} aria-label={t("install.dismissLabel")} className="shrink-0 text-slate-400 transition hover:text-slate-700">
           <X className="h-5 w-5" />
         </button>
       </div>

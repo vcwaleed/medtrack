@@ -6,6 +6,7 @@ import { branches, categories, doctors, heroPhotoUrl, treatments } from "@/data/
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { BranchCard, CategorySeeAllCapsule, CategoryTile, DoctorRow, TreatmentCard } from "@/components/ui/cards";
 import { EmptyState, SectionHeading } from "@/components/ui/shared";
+import { t } from "@/i18n";
 
 const matches = (query: string, ...fields: string[]) =>
   !query || fields.join(" ").toLowerCase().includes(query.toLowerCase());
@@ -44,12 +45,12 @@ export function HomeSections() {
           </div>
           <div className="relative flex items-start gap-4">
             <div className="min-w-0 flex-1">
-              <p className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold text-teal-50 ring-1 ring-white/15"><ShieldCheck className="h-3.5 w-3.5 text-mint" /> Assalam-o-Alaikum</p>
+              <p className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold text-teal-50 ring-1 ring-white/15"><ShieldCheck className="h-3.5 w-3.5 text-mint" /> {t("home.greeting")}</p>
               <h1 className="mt-1 text-[1.45rem] font-extrabold leading-[1.15] tracking-tight">
-                Book doctors &amp; lab tests in minutes
+                {t("home.bannerTitle")}
               </h1>
               <p className="mt-1.5 text-[13px] leading-snug text-teal-50/80">
-                MedTrack Hospital — 4 branches across Lahore.
+                {t("home.bannerSubtitle")}
               </p>
             </div>
             <div
@@ -60,7 +61,7 @@ export function HomeSections() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={heroPhotoUrl}
-                  alt="MedTrack Hospital doctor"
+                  alt={t("home.doctorPhotoAlt")}
                   width={96}
                   height={96}
                   style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
@@ -68,7 +69,7 @@ export function HomeSections() {
                 />
               </span>
               <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-deep shadow">
-                ★ 4.9 rated
+                {t("common.ratedBadge", { rating: "4.9" })}
               </span>
             </div>
           </div>
@@ -77,8 +78,8 @@ export function HomeSections() {
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search doctor, branch, test…"
-              aria-label="Search doctors, branches and tests"
+              placeholder={t("home.searchPlaceholder")}
+              aria-label={t("home.searchLabel")}
               className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-slate-400"
             />
             {searchQuery && (
@@ -86,7 +87,7 @@ export function HomeSections() {
                 onClick={() => setSearchQuery("")}
                 className="shrink-0 rounded-full bg-surface px-3 py-2 text-[12px] font-extrabold text-brand-dark"
               >
-                Clear
+                {t("common.clear")}
               </button>
             )}
           </label>
@@ -95,13 +96,13 @@ export function HomeSections() {
               href="/doctors"
               className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-warm to-orange-400 whitespace-nowrap px-3 py-2 text-[12.5px] font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95"
             >
-              <CalendarCheck2 className="h-4 w-4" /> Book Appointment
+              <CalendarCheck2 className="h-4 w-4" /> {t("home.bookAppointment")}
             </Link>
             <Link
               href="/treatments"
               className="inline-flex items-center gap-1.5 rounded-full bg-white whitespace-nowrap px-3 py-2 text-[12.5px] font-extrabold text-brand-dark shadow-md transition active:scale-95"
             >
-              <FlaskConical className="h-4 w-4" /> Book Lab Test
+              <FlaskConical className="h-4 w-4" /> {t("home.bookLabTest")}
             </Link>
           </div>
         </div>
@@ -110,7 +111,7 @@ export function HomeSections() {
       {/* Categories — capsule pills in a sideways scroll row */}
       <section className="animate-fade-up-1 pt-7">
         <div className="px-4">
-          <SectionHeading eyebrow="Departments" title="Categories" seeAllHref="/categories" seeAllLabel="See all" />
+          <SectionHeading title={t("home.categories")} seeAllHref="/doctors" />
         </div>
         <div className="relative">
           <div
@@ -133,39 +134,39 @@ export function HomeSections() {
 
       {/* 3 branch locations */}
       <section className="animate-fade-up-1 px-4 pt-7">
-        <SectionHeading eyebrow="Our branches" title="Hospital Locations" seeAllHref="/locations" seeAllLabel="See all 4" />
+        <SectionHeading title={t("home.locations")} seeAllHref="/locations" />
         <div className="space-y-3">
           {visibleBranches.map((b) => (
             <BranchCard key={b.slug} branch={b} />
           ))}
           {visibleBranches.length === 0 && (
-            <EmptyState title="No branch matches your search" hint="Try DHA, Gulberg or Johar Town." />
+            <EmptyState title={t("home.noBranchTitle")} hint={t("home.noBranchHint")} />
           )}
         </div>
       </section>
 
       {/* Doctors, circle pictures, vertical list */}
       <section className="animate-fade-up-2 px-4 pt-7">
-        <SectionHeading eyebrow="Top-rated specialists" title="Our Doctors" seeAllHref="/doctors" seeAllLabel={`See all ${doctors.length}`} />
+        <SectionHeading title={t("home.doctors")} seeAllHref="/doctors" />
         <div className="space-y-3">
           {visibleDoctors.map((d) => (
             <DoctorRow key={d.slug} doctor={d} />
           ))}
           {visibleDoctors.length === 0 && (
-            <EmptyState title="No doctor matches your search" hint="Try a name or specialty like Cardiologist." />
+            <EmptyState title={t("home.noDoctorTitle")} hint={t("home.noDoctorHint")} />
           )}
         </div>
       </section>
 
       {/* 3 treatments */}
       <section className="animate-fade-up-3 px-4 pt-7">
-        <SectionHeading eyebrow="Labs & diagnostics" title="Treatments & Tests" seeAllHref="/treatments" seeAllLabel={`See all ${treatments.length}`} />
+        <SectionHeading title={t("home.treatments")} seeAllHref="/treatments" />
         <div className="space-y-3">
           {visibleTreatments.map((t) => (
             <TreatmentCard key={t.id} treatment={t} />
           ))}
           {visibleTreatments.length === 0 && (
-            <EmptyState title="No treatment matches your search" hint="Try CBC, MRI or Dental." />
+            <EmptyState title={t("home.noTreatmentTitle")} hint={t("home.noTreatmentHint")} />
           )}
         </div>
       </section>

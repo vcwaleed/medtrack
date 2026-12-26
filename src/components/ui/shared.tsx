@@ -4,26 +4,29 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart, Star } from "lucide-react";
+import { t, translations } from "@/i18n";
 
 export function SectionHeading({
   eyebrow,
   title,
   seeAllHref,
-  seeAllLabel = "See all",
+  seeAllLabel,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   seeAllHref?: string;
   seeAllLabel?: string;
 }) {
   return (
-    <div className="mb-3.5 flex items-end justify-between gap-3">
+    <div className="mb-3 flex items-center justify-between gap-3">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-dark">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          {eyebrow}
-        </p>
-        <h2 className="mt-1.5 text-[1.3rem] font-extrabold leading-tight tracking-tight text-ink">
+        {eyebrow && (
+          <p className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-dark">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+            {eyebrow}
+          </p>
+        )}
+        <h2 className="text-[1.25rem] font-extrabold leading-tight tracking-tight text-ink">
           {title}
         </h2>
       </div>
@@ -32,7 +35,7 @@ export function SectionHeading({
           href={seeAllHref}
           className="group inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3.5 py-2 text-[13px] font-bold text-brand-dark ring-1 ring-teal-900/10 transition hover:ring-brand/40 active:scale-95"
         >
-          {seeAllLabel}
+          {seeAllLabel ?? t("common.seeAll")}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
@@ -46,7 +49,7 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle?: stri
     <div className="flex items-center gap-3 px-4 pt-4">
       <button
         onClick={() => router.back()}
-        aria-label="Go back"
+        aria-label={t("common.goBack")}
         className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-ink ring-1 ring-teal-900/10 transition active:scale-90"
       >
         <ArrowLeft className="h-5 w-5" />
@@ -65,7 +68,7 @@ export function Rating({ value, reviews }: { value: number; reviews?: number }) 
       <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
       {value.toFixed(1)}
       {reviews !== undefined && (
-        <span className="font-medium text-slate-400">({reviews.toLocaleString("en-PK")})</span>
+        <span className="font-medium text-slate-400">({reviews.toLocaleString(translations.meta.numberLocale)})</span>
       )}
     </span>
   );
