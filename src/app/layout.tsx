@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
+import { StoreHydration } from "@/components/layout/StoreHydration";
 import { Header } from "@/components/layout/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { OfflineBanner, Splash, Toast } from "@/components/layout/AppChrome";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Toast />
         </div>
         <ServiceWorkerRegister />
+        <StoreHydration />
       </body>
     </html>
   );
