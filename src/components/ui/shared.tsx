@@ -106,18 +106,25 @@ export function DoctorPhoto({
   avatarClass,
   name,
   className,
+  size = 76,
 }: {
   photoUrl: string;
   initials: string;
   avatarClass: string;
   name: string;
   className: string;
+  /** Fixed pixel size. Inline styles keep the circle correct even if the
+   *  stylesheet is stale/cached — a large source image can never blow up
+   *  the layout and squeeze neighbouring text. */
+  size?: number;
 }) {
   const [failed, setFailed] = useState(false);
+  const boxStyle = { width: size, height: size, minWidth: size, minHeight: size } as const;
   if (failed) {
     return (
       <span
-        className={`grid shrink-0 place-items-center rounded-full text-lg font-extrabold ${avatarClass} ${className}`}
+        style={boxStyle}
+        className={`grid shrink-0 place-items-center overflow-hidden rounded-full text-lg font-extrabold ${avatarClass} ${className}`}
         aria-hidden="true"
       >
         {initials}
@@ -125,19 +132,27 @@ export function DoctorPhoto({
     );
   }
   return (
-    // Plain img: external CDN photo with initials fallback if offline/fails.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={photoUrl}
-      alt={name}
-      loading="eager"
-      ref={(img) => {
-        // SSR images can fail before hydration attaches onError.
-        if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-      }}
-      onError={() => setFailed(true)}
-      className={`shrink-0 rounded-full object-cover object-top ${className}`}
-    />
+    <span
+      style={boxStyle}
+      className={`relative block shrink-0 overflow-hidden rounded-full ${className}`}
+    >
+      {/* Plain img: external CDN photo with initials fallback if offline/fails. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={photoUrl}
+        alt={name}
+        width={size}
+        height={size}
+        loading="eager"
+        ref={(img) => {
+          // SSR images can fail before hydration attaches onError.
+          if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+        }}
+        onError={() => setFailed(true)}
+        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+        className="absolute inset-0 h-full w-full object-cover object-top"
+      />
+    </span>
   );
 }
 

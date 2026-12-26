@@ -174,7 +174,7 @@ export function DoctorRow({ doctor }: { doctor: Doctor }) {
       <div className="p-4 pl-5">
         <div className="flex items-start gap-3.5">
           <Link href={`/doctors/${doctor.slug}`} aria-label={`View ${doctor.name}`} className="relative shrink-0">
-            <DoctorPhoto photoUrl={doctor.photoUrl} initials={doctor.initials} avatarClass={doctor.avatarClass} name={doctor.name} className="h-[4.75rem] w-[4.75rem] ring-[3px] ring-mint-soft" />
+            <DoctorPhoto photoUrl={doctor.photoUrl} initials={doctor.initials} avatarClass={doctor.avatarClass} name={doctor.name} size={76} className="ring-4 ring-mint-soft" />
             <span aria-hidden="true" className={`absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full ring-2 ring-white ${availableToday ? "bg-emerald-500" : "bg-amber-400"}`} />
           </Link>
           <div className="min-w-0 flex-1 pt-0.5">

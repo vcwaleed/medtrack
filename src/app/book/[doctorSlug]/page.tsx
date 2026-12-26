@@ -77,7 +77,8 @@ export default function BookAppointmentPage() {
             initials={doctor.initials}
             avatarClass={doctor.avatarClass}
             name={doctor.name}
-            className="h-16 w-16 ring-2 ring-mint-soft"
+            size={64}
+            className="ring-2 ring-mint-soft"
           />
           <span className="min-w-0 flex-1">
             <span className="block truncate font-extrabold tracking-tight text-ink">{doctor.name}</span>

@@ -29,7 +29,8 @@ export default async function DoctorDetailPage({
               initials={doctor.initials}
               avatarClass={doctor.avatarClass}
               name={doctor.name}
-              className="h-32 w-32 text-4xl ring-4 ring-mint-soft"
+              size={128}
+              className="text-4xl ring-4 ring-mint-soft"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-deep px-2.5 py-1 text-[11px] font-extrabold text-white shadow">
               ★ {doctor.rating.toFixed(1)} · {doctor.reviews} reviews

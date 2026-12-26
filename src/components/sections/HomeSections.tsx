@@ -52,13 +52,21 @@ export function HomeSections() {
                 MedTrack Hospital — 4 branches across Lahore.
               </p>
             </div>
-            <div className="relative shrink-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={heroPhotoUrl}
-                alt="MedTrack Hospital doctor"
-                className="h-[5.5rem] w-[5.5rem] rounded-full object-cover object-top ring-4 ring-white/30"
-              />
+            <div
+              className="relative h-24 w-24 shrink-0"
+              style={{ width: 96, height: 96, minWidth: 96, minHeight: 96 }}
+            >
+              <span className="absolute inset-0 block overflow-hidden rounded-full ring-4 ring-white/30">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={heroPhotoUrl}
+                  alt="MedTrack Hospital doctor"
+                  width={96}
+                  height={96}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              </span>
               <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-deep shadow">
                 ★ 4.9 rated
               </span>
@@ -82,16 +90,16 @@ export function HomeSections() {
               </button>
             )}
           </label>
-          <div className="relative mt-3.5 flex flex-wrap gap-2">
+          <div className="relative mt-3.5 flex flex-nowrap gap-2">
             <Link
               href="/doctors"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-warm to-orange-400 px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-warm to-orange-400 whitespace-nowrap px-3 py-2 text-[12.5px] font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95"
             >
               <CalendarCheck2 className="h-4 w-4" /> Book Appointment
             </Link>
             <Link
               href="/treatments"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-extrabold text-brand-dark shadow-md transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white whitespace-nowrap px-3 py-2 text-[12.5px] font-extrabold text-brand-dark shadow-md transition active:scale-95"
             >
               <FlaskConical className="h-4 w-4" /> Book Lab Test
             </Link>

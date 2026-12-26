@@ -1,4 +1,4 @@
-const CACHE = "medtrack-v1";
+const CACHE = "medtrack-v2";
 const CORE = ["/", "/manifest.webmanifest", "/icon.svg", "/offline.html"];
 
 self.addEventListener("install", (event) => {
@@ -17,6 +17,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  // Never cache build assets (CSS/JS chunks): a stale stylesheet paired with
+  // new HTML breaks layout sizing. Always go to the network for them.
+  if (new URL(event.request.url).pathname.startsWith("/_next/")) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
