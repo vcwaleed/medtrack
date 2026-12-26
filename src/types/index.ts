@@ -1,21 +1,21 @@
-export type FacilityType = "hospital" | "lab" | "clinic";
-
-export interface Facility {
-  id: string;
+export interface Branch {
+  slug: string;
   name: string;
-  type: FacilityType;
   area: string;
+  address: string;
   distanceKm: number;
   rating: number;
   reviews: number;
   open24x7: boolean;
   isOpen: boolean;
   timing: string;
+  phone: string;
   services: string[];
+  flagship?: boolean;
 }
 
 export interface Doctor {
-  id: string;
+  slug: string;
   name: string;
   specialty: string;
   experienceYears: number;
@@ -23,13 +23,15 @@ export interface Doctor {
   reviews: number;
   feePkr: number;
   nextSlot: string;
-  hospital: string;
+  branchSlugs: string[];
   initials: string;
   avatarClass: string;
   photoUrl: string;
+  about: string;
+  availableDays: string[];
 }
 
-export interface MedicalService {
+export interface Treatment {
   id: string;
   name: string;
   category: string;
@@ -39,24 +41,36 @@ export interface MedicalService {
   popular?: boolean;
 }
 
-export type BookingKind = "doctor" | "service";
-
-export interface BookingTarget {
-  kind: BookingKind;
-  id: string;
-  title: string;
-  subtitle: string;
-  pricePkr: number;
+export interface CartItem {
+  treatmentId: string;
+  qty: number;
 }
+
+export type BookingStatus = "upcoming" | "completed" | "cancelled";
 
 export interface Booking {
   id: string;
-  kind: BookingKind;
+  kind: "doctor" | "treatment";
   title: string;
   subtitle: string;
+  branchSlug: string;
+  doctorSlug?: string;
   dateLabel: string;
   timeSlot: string;
   visitType: string;
   pricePkr: number;
+  patientName: string;
+  status: BookingStatus;
+  reportStatus?: string;
   createdAt: string;
+}
+
+export interface PatientProfile {
+  name: string;
+  phone: string;
+  email: string;
+  bloodGroup: string;
+  city: string;
+  age: string;
+  gender: string;
 }

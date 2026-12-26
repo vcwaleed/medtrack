@@ -20,11 +20,12 @@ html {
 }
 
 body {
+  /* Desktop backdrop around the centered 430px mobile app column */
   background:
-    radial-gradient(720px 420px at 88% -80px, rgba(45, 212, 191, 0.16), transparent 62%),
-    radial-gradient(640px 420px at -120px 340px, rgba(2, 132, 199, 0.1), transparent 60%),
-    radial-gradient(560px 380px at 105% 1150px, rgba(255, 138, 91, 0.1), transparent 62%),
-    #f4f8f7;
+    radial-gradient(720px 480px at 12% -80px, rgba(45, 212, 191, 0.28), transparent 62%),
+    radial-gradient(720px 520px at 92% 110%, rgba(255, 138, 91, 0.2), transparent 62%),
+    linear-gradient(160deg, #0a3d47 0%, #062a33 55%, #041e25 100%);
+  background-attachment: fixed;
   color: #0a2530;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
