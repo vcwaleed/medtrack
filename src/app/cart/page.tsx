@@ -1,0 +1,239 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { CheckCircle2, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { branches, getTreatment, timeSlots } from "@/data/mock";
+import { formatPkr, nextDays, uid } from "@/lib/format";
+import { useMedTrackStore } from "@/store/useMedTrackStore";
+import { EmptyState, PageHeader, inputClass, labelClass } from "@/components/ui/shared";
+
+export default function CartPage() {
+  const router = useRouter();
+  const cart = useMedTrackStore((s) => s.cart);
+  const setCartQty = useMedTrackStore((s) => s.setCartQty);
+  const removeFromCart = useMedTrackStore((s) => s.removeFromCart);
+  const clearCart = useMedTrackStore((s) => s.clearCart);
+  const addBookings = useMedTrackStore((s) => s.addBookings);
+  const profile = useMedTrackStore((s) => s.profile);
+
+  const days = useMemo(() => nextDays(7), []);
+  const [patientName, setPatientName] = useState(profile.name);
+  const [phone, setPhone] = useState(profile.phone);
+  const [branchSlug, setBranchSlug] = useState(branches[0].slug);
+  const [dateLabel, setDateLabel] = useState(days[0].label);
+  const [timeSlot, setTimeSlot] = useState(timeSlots[1]);
+  const [collection, setCollection] = useState("Visit Lab");
+  const [error, setError] = useState("");
+
+  const items = cart
+    .map((i) => ({ ...i, treatment: getTreatment(i.treatmentId) }))
+    .filter((i) => i.treatment);
+  const subtotal = items.reduce((sum, i) => sum + i.treatment!.pricePkr * i.qty, 0);
+  const discount = subtotal >= 5000 ? Math.round(subtotal * 0.1) : 0;
+  const total = subtotal - discount;
+
+  const checkout = () => {
+    if (!patientName.trim()) return setError("Please enter the patient name.");
+    if (phone.replace(/\D/g, "").length < 10) return setError("Please enter a valid phone number.");
+    const branch = branches.find((b) => b.slug === branchSlug);
+    addBookings(
+      items.map((i) => ({
+        id: uid(),
+        kind: "treatment" as const,
+        title: i.qty > 1 ? `${i.treatment!.name} × ${i.qty}` : i.treatment!.name,
+        subtitle: `${i.treatment!.category} · ${branch?.name ?? ""}`,
+        branchSlug,
+        dateLabel,
+        timeSlot,
+        visitType: collection,
+        pricePkr: i.treatment!.pricePkr * i.qty,
+        patientName: patientName.trim(),
+        status: "upcoming" as const,
+        reportStatus: i.treatment!.turnaround,
+        createdAt: new Date().toISOString(),
+      })),
+      `Order confirmed — ${items.length} test${items.length > 1 ? "s" : ""} booked for ${dateLabel}, ${timeSlot}`,
+    );
+    clearCart();
+    router.push("/appointments");
+  };
+
+  return (
+    <div className="animate-fade-up">
+      <PageHeader title="My Cart" subtitle="Lab tests & treatments checkout" />
+      {items.length === 0 ? (
+        <div className="px-4 pt-6">
+          <div className="mb-4 grid place-items-center">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-mint-soft text-brand-dark">
+              <ShoppingCart className="h-9 w-9" />
+            </span>
+          </div>
+          <EmptyState
+            title="Your cart is empty"
+            hint="Add lab tests or treatments and they will appear here for checkout."
+            actionHref="/treatments"
+            actionLabel="Browse Treatments"
+          />
+        </div>
+      ) : (
+        <div className="space-y-4 px-4 pt-4">
+          <div className="space-y-3">
+            {items.map(({ treatment, qty }) => (
+              <article key={treatment!.id} className="card-shadow rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-extrabold leading-snug tracking-tight text-ink">{treatment!.name}</h3>
+                    <p className="mt-0.5 text-[12px] font-semibold text-slate-500">
+                      {treatment!.category} · {treatment!.turnaround}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => removeFromCart(treatment!.id)}
+                    aria-label={`Remove ${treatment!.name}`}
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-500 transition active:scale-90"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-3.5 flex items-center justify-between border-t border-dashed border-teal-900/10 pt-3">
+                  <div className="inline-flex items-center gap-1 rounded-full bg-surface p-1 ring-1 ring-teal-900/10">
+                    <button
+                      onClick={() => setCartQty(treatment!.id, qty - 1)}
+                      aria-label="Decrease quantity"
+                      className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink shadow-sm transition active:scale-90"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <span className="min-w-7 text-center font-extrabold text-ink">{qty}</span>
+                    <button
+                      onClick={() => setCartQty(treatment!.id, qty + 1)}
+                      aria-label="Increase quantity"
+                      className="grid h-8 w-8 place-items-center rounded-full bg-deep text-white shadow-sm transition active:scale-90"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <p className="font-extrabold text-ink">
+                    {formatPkr(treatment!.pricePkr * qty)}
+                    {qty > 1 && (
+                      <span className="ml-1.5 text-[12px] font-semibold text-slate-400">
+                        ({formatPkr(treatment!.pricePkr)} each)
+                      </span>
+                    )}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <form
+            className="space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              checkout();
+            }}
+          >
+            <div className="card-shadow space-y-4 rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5">
+              <h3 className="font-extrabold tracking-tight text-ink">Patient Details</h3>
+              <div>
+                <label htmlFor="cartName" className={labelClass}>Patient Name</label>
+                <input id="cartName" value={patientName} onChange={(e) => setPatientName(e.target.value)} className={inputClass} placeholder="Full name" />
+              </div>
+              <div>
+                <label htmlFor="cartPhone" className={labelClass}>Phone Number</label>
+                <input id="cartPhone" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="03xx xxxxxxx" inputMode="tel" />
+              </div>
+              <div>
+                <label htmlFor="cartBranch" className={labelClass}>Hospital Branch</label>
+                <select id="cartBranch" value={branchSlug} onChange={(e) => setBranchSlug(e.target.value)} className={inputClass}>
+                  {branches.map((b) => (
+                    <option key={b.slug} value={b.slug}>{b.name} — {b.area}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <span className={labelClass}>Collection</span>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {["Visit Lab", "Home Collection"].map((option) => (
+                    <button
+                      type="button"
+                      key={option}
+                      onClick={() => setCollection(option)}
+                      aria-pressed={collection === option}
+                      className={`rounded-full py-3 text-sm font-extrabold transition active:scale-[0.98] ${
+                        collection === option
+                          ? "bg-deep text-white shadow-md shadow-deep/25"
+                          : "bg-surface text-slate-600 ring-1 ring-teal-900/10"
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <span className={labelClass}>Select Date</span>
+                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+                  {days.map((d) => (
+                    <button
+                      type="button"
+                      key={d.label}
+                      onClick={() => setDateLabel(d.label)}
+                      aria-pressed={dateLabel === d.label}
+                      className={`flex w-16 shrink-0 flex-col items-center rounded-3xl px-2 py-3 transition active:scale-95 ${
+                        dateLabel === d.label
+                          ? "bg-deep text-white shadow-md shadow-deep/25"
+                          : "bg-surface text-slate-600 ring-1 ring-teal-900/10"
+                      }`}
+                    >
+                      <span className="text-[11px] font-extrabold uppercase">{d.weekday}</span>
+                      <span className="text-xl font-extrabold leading-tight">{d.dayNum}</span>
+                      <span className="text-[11px] font-semibold opacity-70">{d.month}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="cartTime" className={labelClass}>Select Time</label>
+                <select id="cartTime" value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} className={inputClass}>
+                  {timeSlots.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="card-shadow rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5">
+              <div className="flex justify-between text-sm text-slate-600">
+                <span>Subtotal</span>
+                <span className="font-bold text-ink">{formatPkr(subtotal)}</span>
+              </div>
+              <div className="mt-1.5 flex justify-between text-sm text-slate-600">
+                <span>Discount {discount > 0 ? "(10% over Rs 5,000)" : ""}</span>
+                <span className="font-bold text-emerald-600">− {formatPkr(discount)}</span>
+              </div>
+              <div className="mt-3 flex justify-between border-t border-dashed border-teal-900/10 pt-3">
+                <span className="font-extrabold text-ink">Total to pay</span>
+                <span className="text-lg font-extrabold text-ink">{formatPkr(total)}</span>
+              </div>
+            </div>
+            {error && (
+              <p role="alert" className="rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-600 ring-1 ring-rose-100">
+                {error}
+              </p>
+            )}
+            <div className="sticky bottom-24 z-30">
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"
+              >
+                <CheckCircle2 className="h-5 w-5" /> Confirm Order · {formatPkr(total)}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}

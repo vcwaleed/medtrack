@@ -22,7 +22,12 @@ export function Splash() {
         <span className="animate-splash grid h-20 w-20 place-items-center rounded-[1.75rem] bg-gradient-to-br from-brand to-mint text-white shadow-lg shadow-mint/30">
           <HeartPulse className="h-10 w-10" />
         </span>
-        <p className="text-2xl font-extrabold tracking-tight text-white">Med<span className="text-mint">Track</span></p>
+        <p className="text-2xl font-extrabold tracking-tight text-white">
+          Med<span className="text-mint">Track</span>
+        </p>
+        <p className="-mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-100/70">
+          Hospital · Lahore
+        </p>
         <div className="w-44 space-y-2">
           <div className="skeleton h-2.5 rounded-full" />
           <div className="skeleton mx-auto h-2.5 w-2/3 rounded-full" />
@@ -42,7 +47,7 @@ export function Toast() {
   }, [toast, clearToast]);
   if (!toast) return null;
   return (
-    <div className="fixed inset-x-4 bottom-28 z-[60] mx-auto flex max-w-md items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 ring-1 ring-white/10 text-sm font-medium text-white shadow-xl animate-toast lg:bottom-8">
+    <div className="animate-toast fixed bottom-28 left-1/2 z-[60] flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 text-sm font-medium text-white shadow-xl ring-1 ring-white/10">
       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" />
       <p className="flex-1 leading-snug">{toast}</p>
       <button onClick={clearToast} aria-label="Dismiss" className="text-slate-400 transition hover:text-white">
@@ -62,16 +67,12 @@ const subscribeOnline = (onChange: () => void) => {
 };
 
 export function OfflineBanner() {
-  const offline = useSyncExternalStore(
-    subscribeOnline,
-    () => !navigator.onLine,
-    () => false,
-  );
+  const offline = useSyncExternalStore(subscribeOnline, () => !navigator.onLine, () => false);
   if (!offline) return null;
   return (
     <div className="flex items-center justify-center gap-2 bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-800">
-      <WifiOff className="h-4 w-4" />
-      You are offline — favorites and bookings saved on this device are still available.
+      <WifiOff className="h-4 w-4 shrink-0" />
+      You are offline — saved favorites, cart and bookings are still available.
     </div>
   );
 }
@@ -79,15 +80,9 @@ export function OfflineBanner() {
 export function InstallBanner() {
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [dismissedLocal, setDismissedLocal] = useState(false);
-  const mounted = useSyncExternalStore(
-    () => () => undefined,
-    () => true,
-    () => false,
-  );
+  const mounted = useSyncExternalStore(() => () => undefined, () => true, () => false);
   const dismissed =
-    !mounted ||
-    dismissedLocal ||
-    localStorage.getItem("medtrack-install-dismissed") === "1";
+    !mounted || dismissedLocal || localStorage.getItem("medtrack-install-dismissed") === "1";
   const showToast = useMedTrackStore((s) => s.showToast);
 
   useEffect(() => {
@@ -105,7 +100,6 @@ export function InstallBanner() {
     localStorage.setItem("medtrack-install-dismissed", "1");
     setDismissedLocal(true);
   };
-
   const install = async () => {
     if (!promptEvent) {
       showToast("To install: open your browser menu and tap “Add to Home Screen”.");
@@ -118,21 +112,17 @@ export function InstallBanner() {
   };
 
   return (
-    <div className="mx-auto mt-4 flex max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-      <div className="flex w-full items-center gap-3 card-shadow rounded-3xl bg-white/85 ring-1 ring-teal-900/5 backdrop-blur px-4 py-3">
+    <div className="px-4 pt-4">
+      <div className="card-shadow flex items-center gap-3 rounded-3xl bg-white/90 px-4 py-3 ring-1 ring-teal-900/5 backdrop-blur">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-mint-soft text-brand-dark">
           <Download className="h-5 w-5" />
         </span>
         <p className="flex-1 text-sm leading-snug text-slate-700">
-          <span className="font-extrabold text-ink">Install MedTrack</span>
-          <span className="hidden sm:inline">
-            {" "}for faster booking and offline access to your appointments.
-          </span>
-          
+          <span className="font-extrabold text-ink">Install MedTrack</span> for faster booking.
         </p>
         <button
           onClick={install}
-          className="shrink-0 rounded-full bg-deep px-4 py-2 text-sm font-extrabold text-white shadow-md shadow-deep/20 transition hover:bg-brand active:scale-[0.98]"
+          className="shrink-0 rounded-full bg-deep px-4 py-2 text-sm font-extrabold text-white shadow-md shadow-deep/20 transition active:scale-[0.98]"
         >
           Install App
         </button>

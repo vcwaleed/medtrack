@@ -1,55 +1,68 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Heart, Star } from "lucide-react";
-import { scrollToSection } from "@/lib/format";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Heart, Star } from "lucide-react";
 
 export function SectionHeading({
   eyebrow,
   title,
-  description,
-  seeAllTarget,
-  onSeeAll,
+  seeAllHref,
   seeAllLabel = "See all",
 }: {
   eyebrow: string;
   title: string;
-  description?: string;
-  seeAllTarget?: string;
-  onSeeAll?: () => void;
+  seeAllHref?: string;
   seeAllLabel?: string;
 }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-4 sm:mb-5">
+    <div className="mb-3.5 flex items-end justify-between gap-3">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-brand-dark">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-dark">
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
           {eyebrow}
         </p>
-        <h2 className="mt-2 text-[1.4rem] font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
+        <h2 className="mt-1.5 text-[1.3rem] font-extrabold leading-tight tracking-tight text-ink">
           {title}
         </h2>
-        {description && (
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500">{description}</p>
-        )}
       </div>
-      {(onSeeAll || seeAllTarget) && (
-        <button
-          onClick={() => (onSeeAll ? onSeeAll() : scrollToSection(seeAllTarget!))}
+      {seeAllHref && (
+        <Link
+          href={seeAllHref}
           className="group inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3.5 py-2 text-[13px] font-bold text-brand-dark ring-1 ring-teal-900/10 transition hover:ring-brand/40 active:scale-95"
         >
           {seeAllLabel}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </button>
+        </Link>
       )}
+    </div>
+  );
+}
+
+export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+  const router = useRouter();
+  return (
+    <div className="flex items-center gap-3 px-4 pt-4">
+      <button
+        onClick={() => router.back()}
+        aria-label="Go back"
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-ink ring-1 ring-teal-900/10 transition active:scale-90"
+      >
+        <ArrowLeft className="h-5 w-5" />
+      </button>
+      <div className="min-w-0">
+        <h1 className="truncate text-xl font-extrabold tracking-tight text-ink">{title}</h1>
+        {subtitle && <p className="truncate text-[13px] text-slate-500">{subtitle}</p>}
+      </div>
     </div>
   );
 }
 
 export function Rating({ value, reviews }: { value: number; reviews?: number }) {
   return (
-    <span className="inline-flex items-center gap-1 text-sm font-bold text-ink">
-      <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+    <span className="inline-flex items-center gap-1 text-[13px] font-bold text-ink">
+      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
       {value.toFixed(1)}
       {reviews !== undefined && (
         <span className="font-medium text-slate-400">({reviews.toLocaleString("en-PK")})</span>
@@ -69,8 +82,9 @@ export function FavoriteButton({
 }) {
   return (
     <button
-      onClick={(event) => {
-        event.stopPropagation();
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
         onToggle();
       }}
       aria-label={label}
@@ -81,7 +95,7 @@ export function FavoriteButton({
           : "bg-slate-100/80 text-slate-400 hover:bg-rose-50 hover:text-rose-500"
       }`}
     >
-      <Heart className={`h-4.5 w-4.5 ${active ? "fill-rose-500" : ""}`} />
+      <Heart className={`h-4 w-4 ${active ? "fill-rose-500" : ""}`} />
     </button>
   );
 }
@@ -103,7 +117,7 @@ export function DoctorPhoto({
   if (failed) {
     return (
       <span
-        className={`grid shrink-0 place-items-center text-xl font-extrabold ${avatarClass} ${className}`}
+        className={`grid shrink-0 place-items-center rounded-full text-lg font-extrabold ${avatarClass} ${className}`}
         aria-hidden="true"
       >
         {initials}
@@ -117,17 +131,67 @@ export function DoctorPhoto({
       src={photoUrl}
       alt={name}
       loading="eager"
+      ref={(img) => {
+        // SSR images can fail before hydration attaches onError.
+        if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+      }}
       onError={() => setFailed(true)}
-      className={`shrink-0 object-cover object-top ${className}`}
+      className={`shrink-0 rounded-full object-cover object-top ${className}`}
     />
   );
 }
 
-export function EmptyState({ title, hint }: { title: string; hint: string }) {
+export function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-bold transition active:scale-95 ${
+        active
+          ? "bg-deep text-white shadow-md shadow-deep/25"
+          : "bg-white text-slate-600 ring-1 ring-teal-900/10 hover:text-brand-dark"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function EmptyState({
+  title,
+  hint,
+  actionHref,
+  actionLabel,
+}: {
+  title: string;
+  hint: string;
+  actionHref?: string;
+  actionLabel?: string;
+}) {
   return (
     <div className="rounded-3xl border border-dashed border-teal-900/15 bg-white/70 px-6 py-10 text-center">
       <p className="font-bold text-ink">{title}</p>
       <p className="mt-1 text-sm text-slate-500">{hint}</p>
+      {actionHref && actionLabel && (
+        <Link
+          href={actionHref}
+          className="mt-4 inline-flex rounded-full bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-brand/25 transition active:scale-95"
+        >
+          {actionLabel}
+        </Link>
+      )}
     </div>
   );
 }
+
+export const inputClass =
+  "w-full rounded-2xl bg-white px-4 py-3 text-[15px] font-medium text-ink ring-1 ring-teal-900/10 outline-none transition placeholder:text-slate-400 focus:ring-2 focus:ring-brand";
+export const labelClass = "mb-1.5 block text-[13px] font-extrabold text-ink";
