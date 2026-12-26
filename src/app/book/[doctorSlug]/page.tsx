@@ -77,7 +77,8 @@ export default function BookAppointmentPage() {
             initials={doctor.initials}
             avatarClass={doctor.avatarClass}
             name={doctor.name}
-            className="h-16 w-16 ring-2 ring-mint-soft"
+            size={64}
+            className="ring-2 ring-mint-soft"
           />
           <span className="min-w-0 flex-1">
             <span className="block truncate font-extrabold tracking-tight text-ink">{doctor.name}</span>
@@ -232,7 +233,7 @@ export default function BookAppointmentPage() {
             {error}
           </p>
         )}
-        <div className="sticky bottom-24 z-30 pb-1">
+        <div style={{ bottom: 84 }} className="sticky bottom-[5.25rem] z-30 pb-1">
           <button
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"

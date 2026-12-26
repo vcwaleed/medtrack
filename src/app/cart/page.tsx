@@ -223,7 +223,7 @@ export default function CartPage() {
                 {error}
               </p>
             )}
-            <div className="sticky bottom-24 z-30">
+            <div style={{ bottom: 84 }} className="sticky bottom-[5.25rem] z-30">
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"

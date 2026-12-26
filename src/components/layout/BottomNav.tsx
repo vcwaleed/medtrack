@@ -21,9 +21,10 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[406px] -translate-x-1/2"
+      style={{ maxWidth: 430, width: "100%" }}
+      className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 border-t border-teal-900/10 bg-white/95 shadow-[0_-8px_30px_rgba(7,48,58,0.08)] backdrop-blur-xl"
     >
-      <div className="flex items-stretch justify-between gap-1 rounded-[1.75rem] bg-deep/95 p-1.5 shadow-2xl shadow-deep/40 ring-1 ring-white/10 backdrop-blur">
+      <div style={{ paddingBottom: "env(safe-area-inset-bottom)" }} className="flex items-stretch px-1 pb-[env(safe-area-inset-bottom)]">
         {items.map(({ href, label, icon: Icon, badge }) => {
           const active = isActive(href);
           return (
@@ -31,17 +32,25 @@ export function BottomNav() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-[1.35rem] px-1 py-2 text-[10px] font-extrabold transition active:scale-95 ${
-                active ? "bg-white text-deep" : "text-teal-100/70 hover:text-white"
+              className={`relative flex flex-1 flex-col items-center gap-0.5 px-1 pb-2 pt-2.5 text-[10px] font-extrabold transition active:scale-95 ${
+                active ? "text-brand-dark" : "text-slate-400 hover:text-brand-dark"
               }`}
             >
-              <Icon className="h-5 w-5" />
+              <span
+                aria-hidden="true"
+                className={`absolute top-0 h-0.5 w-8 rounded-full transition ${
+                  active ? "bg-gradient-to-r from-brand to-mint" : "bg-transparent"
+                }`}
+              />
+              <span className="relative">
+                <Icon className="h-5.5 w-5.5" strokeWidth={active ? 2.4 : 2} />
+                {badge > 0 && (
+                  <span className="absolute -right-2.5 -top-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-warm px-1 text-[10px] font-extrabold text-white ring-2 ring-white">
+                    {badge}
+                  </span>
+                )}
+              </span>
               {label}
-              {badge > 0 && (
-                <span className="absolute right-2 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-warm px-1 text-[10px] font-extrabold text-white">
-                  {badge}
-                </span>
-              )}
             </Link>
           );
         })}

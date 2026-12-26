@@ -92,6 +92,7 @@ export const useMedTrackStore = create<MedTrackState>()(
         bookings: s.bookings,
         profile: s.profile,
       }),
+      skipHydration: true,
     },
   ),
 );

@@ -29,7 +29,8 @@ export default async function DoctorDetailPage({
               initials={doctor.initials}
               avatarClass={doctor.avatarClass}
               name={doctor.name}
-              className="h-32 w-32 text-4xl ring-4 ring-mint-soft"
+              size={128}
+              className="text-4xl ring-4 ring-mint-soft"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-deep px-2.5 py-1 text-[11px] font-extrabold text-white shadow">
               ★ {doctor.rating.toFixed(1)} · {doctor.reviews} reviews
@@ -119,7 +120,7 @@ export default async function DoctorDetailPage({
         </p>
       </section>
 
-      <div className="sticky bottom-24 z-30 px-4 pt-6">
+      <div style={{ bottom: 84 }} className="sticky bottom-[5.25rem] z-30 px-4 pt-6">
         <Link
           href={`/book/${doctor.slug}`}
           className="flex items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"

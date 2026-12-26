@@ -31,11 +31,21 @@ export interface Doctor {
   availableDays: string[];
 }
 
+export interface Category {
+  slug: string;
+  name: string;
+  specialty: string;
+  tagline: string;
+  icon: string;
+  href?: string;
+}
+
 export interface Treatment {
   id: string;
   name: string;
   category: string;
   pricePkr: number;
+  originalPricePkr?: number;
   turnaround: string;
   icon: string;
   popular?: boolean;

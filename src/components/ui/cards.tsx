@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import {
-  Activity, BadgeCheck, Building2, CalendarClock, Clock, Droplet, FlaskConical,
-  Home, MapPin, Plus, ScanLine, ShoppingCart, Smile, Syringe, Waves,
+  Activity, ArrowRight, Baby, BadgeCheck, Bone, Brain, Building2, CalendarClock, Clock,
+  Droplet, Eye, FlaskConical, HeartPulse, Home, MapPin, Plus, ScanLine,
+  ShoppingCart, Smile, Sparkles, Star, Stethoscope, Syringe, Venus, Waves,
 } from "lucide-react";
-import type { Branch, Doctor, Treatment } from "@/types";
-import { branchNames } from "@/data/mock";
+import type { Branch, Category, Doctor, Treatment } from "@/types";
+import { branchNames, categoryHref, doctorsInCategory } from "@/data/mock";
 import { formatPkr } from "@/lib/format";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { DoctorPhoto, FavoriteButton, Rating } from "./shared";
@@ -16,31 +17,130 @@ const treatmentIcons: Record<string, typeof Droplet> = {
   activity: Activity, syringe: Syringe, flask: FlaskConical, waves: Waves,
 };
 const treatmentTints: Record<string, string> = {
-  droplet: "bg-sky-100 text-sky-700", scan: "bg-violet-100 text-violet-700",
-  smile: "bg-amber-100 text-amber-700", home: "bg-emerald-100 text-emerald-700",
-  activity: "bg-teal-100 text-teal-700", syringe: "bg-rose-100 text-rose-700",
-  flask: "bg-cyan-100 text-cyan-700", waves: "bg-indigo-100 text-indigo-700",
+  droplet: "from-sky-400 to-cyan-500", scan: "from-violet-400 to-purple-500",
+  smile: "from-amber-400 to-orange-400", home: "from-emerald-400 to-teal-500",
+  activity: "from-teal-400 to-emerald-500", syringe: "from-rose-400 to-pink-500",
+  flask: "from-cyan-400 to-sky-500", waves: "from-indigo-400 to-blue-500",
 };
+const treatmentSoft: Record<string, string> = {
+  droplet: "bg-sky-50", scan: "bg-violet-50", smile: "bg-amber-50",
+  home: "bg-emerald-50", activity: "bg-teal-50", syringe: "bg-rose-50",
+  flask: "bg-cyan-50", waves: "bg-indigo-50",
+};
+
+const categoryIcons: Record<string, typeof HeartPulse> = {
+  heart: HeartPulse, sparkles: Sparkles, baby: Baby, venus: Venus,
+  bone: Bone, brain: Brain, smile: Smile, eye: Eye,
+  stethoscope: Stethoscope, flask: FlaskConical,
+};
+const categoryTints: Record<string, string> = {
+  heart: "bg-rose-50 text-rose-600 ring-rose-100",
+  sparkles: "bg-amber-50 text-amber-600 ring-amber-100",
+  baby: "bg-sky-50 text-sky-600 ring-sky-100",
+  venus: "bg-pink-50 text-pink-600 ring-pink-100",
+  bone: "bg-orange-50 text-orange-600 ring-orange-100",
+  brain: "bg-violet-50 text-violet-600 ring-violet-100",
+  smile: "bg-cyan-50 text-cyan-600 ring-cyan-100",
+  eye: "bg-indigo-50 text-indigo-600 ring-indigo-100",
+  stethoscope: "bg-teal-50 text-teal-600 ring-teal-100",
+  flask: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+};
+
+/**
+ * Category in capsule (pill) shape.
+ * - Default: compact capsule chip for the home horizontal scroll row —
+ *   icon in a small tinted circle + category name/count text inside the pill.
+ * - `wide`: full-width capsule row for the /categories vertical scroll list —
+ *   icon circle left, name + doctor count, arrow right.
+ */
+export function CategoryTile({ category, wide = false }: { category: Category; wide?: boolean }) {
+  const Icon = categoryIcons[category.icon] ?? Stethoscope;
+  const count = doctorsInCategory(category).length;
+  const tint = categoryTints[category.icon] ?? "bg-teal-50 text-teal-600 ring-teal-100";
+  const countLabel =
+    count > 0 ? `${count} doctor${count === 1 ? "" : "s"}` : category.tagline;
+
+  if (wide) {
+    return (
+      <Link
+        href={categoryHref(category)}
+        style={{ minHeight: 72, borderRadius: 999 }}
+        className="card-shadow card-shadow-hover group flex min-h-[4.5rem] items-center gap-3 rounded-full bg-white py-2 pl-2 pr-3 ring-1 ring-teal-900/5 transition active:scale-[0.99]"
+      >
+        <span style={{ width: 52, height: 52, minWidth: 52, minHeight: 52 }} className={`grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
+          <Icon className="h-6 w-6" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-extrabold leading-tight tracking-tight text-ink">
+            {category.name}
+          </span>
+          <span className="mt-0.5 block truncate text-[12px] font-medium text-slate-500">
+            {count > 0 ? `${countLabel} available · ${category.tagline}` : `${category.tagline} · Book in minutes`}
+          </span>
+        </span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-brand-dark ring-1 ring-teal-900/5 transition group-hover:bg-mint-soft">
+          <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      href={categoryHref(category)}
+      style={{ height: 52, minHeight: 52, borderRadius: 999 }}
+      className="card-shadow card-shadow-hover group inline-flex h-[52px] shrink-0 snap-start items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 ring-1 ring-teal-900/5 transition active:scale-[0.97]"
+    >
+      <span style={{ width: 40, height: 40, minWidth: 40, minHeight: 40 }} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0">
+        <span className="block whitespace-nowrap text-[13.5px] font-extrabold leading-tight tracking-tight text-ink">
+          {category.name}
+        </span>
+        <span className="block whitespace-nowrap text-[11px] font-medium leading-tight text-slate-500">
+          {countLabel}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** Final capsule in the home categories scroll row, linking to /categories. */
+export function CategorySeeAllCapsule({ total }: { total: number }) {
+  return (
+    <Link
+      href="/categories"
+      style={{ height: 52, minHeight: 52, borderRadius: 999 }}
+      className="group inline-flex h-[52px] shrink-0 snap-start items-center gap-2.5 rounded-full bg-deep py-1.5 pl-4 pr-1.5 text-white shadow-md shadow-deep/25 transition active:scale-[0.97]"
+    >
+      <span>
+        <span className="block whitespace-nowrap text-[13.5px] font-extrabold leading-tight tracking-tight">
+          See all
+        </span>
+        <span className="block whitespace-nowrap text-[11px] font-medium leading-tight text-teal-100/80">
+          {total} categories
+        </span>
+      </span>
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/15">
+        <ArrowRight className="h-5 w-5 text-mint transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  );
+}
 
 export function BranchCard({ branch }: { branch: Branch }) {
   return (
-    <Link
-      href={`/locations/${branch.slug}`}
-      className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]"
-    >
+    <Link href={`/locations/${branch.slug}`} style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]">
       <div className="flex items-start gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white">
+        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white shadow-md shadow-brand/25">
           <Building2 className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="truncate font-extrabold tracking-tight text-ink">
-              {branch.name}
-            </h3>
+            <h3 className="truncate font-extrabold tracking-tight text-ink">{branch.name}</h3>
             {branch.flagship && (
-              <span className="shrink-0 rounded-full bg-warm-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-orange-700">
-                Flagship
-              </span>
+              <span className="shrink-0 rounded-full bg-warm-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-orange-700">Flagship</span>
             )}
           </div>
           <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-slate-500">
@@ -60,9 +160,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {branch.services.slice(0, 5).map((s) => (
-          <span key={s} className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-600 ring-1 ring-teal-900/5">
-            {s}
-          </span>
+          <span key={s} className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-600 ring-1 ring-teal-900/5">{s}</span>
         ))}
       </div>
     </Link>
@@ -72,50 +170,51 @@ export function BranchCard({ branch }: { branch: Branch }) {
 export function DoctorRow({ doctor }: { doctor: Doctor }) {
   const favorite = useMedTrackStore((s) => s.favoriteDoctorSlugs.includes(doctor.slug));
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteDoctor);
+  const availableToday = doctor.nextSlot.toLowerCase().startsWith("today");
   return (
-    <article className="card-shadow card-shadow-hover rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition">
-      <div className="flex items-start gap-3.5">
-        <Link href={`/doctors/${doctor.slug}`} aria-label={`View ${doctor.name}`} className="relative shrink-0">
-          <DoctorPhoto
-            photoUrl={doctor.photoUrl}
-            initials={doctor.initials}
-            avatarClass={doctor.avatarClass}
-            name={doctor.name}
-            className="h-[4.5rem] w-[4.5rem] ring-2 ring-mint-soft"
-          />
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-deep px-1.5 py-0.5 text-[10px] font-extrabold text-white">
-            ★ {doctor.rating.toFixed(1)}
-          </span>
-        </Link>
-        <div className="min-w-0 flex-1 pt-0.5">
-          <Link href={`/doctors/${doctor.slug}`} className="flex items-center gap-1 font-extrabold tracking-tight text-ink">
-            <span className="truncate">{doctor.name}</span>
-            <BadgeCheck className="h-4 w-4 shrink-0 text-brand" />
+    <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand to-mint" />
+      <div className="p-4 pl-5">
+        <div className="flex items-start gap-3.5">
+          <Link href={`/doctors/${doctor.slug}`} aria-label={`View ${doctor.name}`} className="relative shrink-0">
+            <DoctorPhoto photoUrl={doctor.photoUrl} initials={doctor.initials} avatarClass={doctor.avatarClass} name={doctor.name} size={76} className="ring-4 ring-mint-soft" />
+            <span aria-hidden="true" className={`absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full ring-2 ring-white ${availableToday ? "bg-emerald-500" : "bg-amber-400"}`} />
           </Link>
-          <p className="text-[13px] font-semibold text-brand-dark">
-            {doctor.specialty} · {doctor.experienceYears} yrs exp
-          </p>
-          <p className="mt-0.5 truncate text-[12px] text-slate-500">{branchNames(doctor)}</p>
-          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-bold text-brand-dark">
-            <CalendarClock className="h-3.5 w-3.5" /> Next: {doctor.nextSlot}
-          </p>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <Link href={`/doctors/${doctor.slug}`} className="flex items-center gap-1 font-extrabold tracking-tight text-ink">
+              <span className="truncate">{doctor.name}</span>
+              <BadgeCheck className="h-4 w-4 shrink-0 text-brand" />
+            </Link>
+            <span className="mt-1 inline-block rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-extrabold text-brand-dark">{doctor.specialty}</span>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] font-semibold text-slate-500">
+              <span className="inline-flex items-center gap-1 text-ink">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                {doctor.rating.toFixed(1)}
+                <span className="font-medium text-slate-400">({doctor.reviews})</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{doctor.experienceYears} yrs exp</span>
+            </p>
+            <p className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-slate-500">
+              <MapPin className="h-3.5 w-3.5 shrink-0" /> {branchNames(doctor)}
+            </p>
+          </div>
+          <FavoriteButton active={favorite} label={`${favorite ? "Remove" : "Save"} ${doctor.name}`} onToggle={() => toggleFavorite(doctor.slug)} />
         </div>
-        <FavoriteButton
-          active={favorite}
-          label={`${favorite ? "Remove" : "Save"} ${doctor.name}`}
-          onToggle={() => toggleFavorite(doctor.slug)}
-        />
-      </div>
-      <div className="mt-3.5 flex items-center justify-between border-t border-dashed border-teal-900/10 pt-3">
-        <p className="text-sm text-slate-500">
-          Fee <span className="text-base font-extrabold text-ink">{formatPkr(doctor.feePkr)}</span>
-        </p>
-        <Link
-          href={`/book/${doctor.slug}`}
-          className="rounded-full bg-warm px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95"
-        >
-          Book Now
-        </Link>
+        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-dashed border-teal-900/10 pt-3">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-100">
+              <CalendarClock className="h-3.5 w-3.5" />
+              {availableToday ? "Available Today" : doctor.nextSlot}
+            </p>
+            <p className="mt-1 text-[12px] text-slate-500">
+              Fee <span className="text-[15px] font-extrabold text-ink">{formatPkr(doctor.feePkr)}</span>
+            </p>
+          </div>
+          <Link href={`/book/${doctor.slug}`} className="shrink-0 rounded-full bg-gradient-to-r from-warm to-orange-400 px-4 py-2 text-[13px] font-extrabold text-white shadow-md shadow-warm/30 transition active:scale-95">
+            Book Now
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -125,42 +224,40 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
   const favorite = useMedTrackStore((s) => s.favoriteTreatmentIds.includes(treatment.id));
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteTreatment);
   const addToCart = useMedTrackStore((s) => s.addToCart);
-  const inCart = useMedTrackStore(
-    (s) => s.cart.find((i) => i.treatmentId === treatment.id)?.qty ?? 0,
-  );
+  const inCart = useMedTrackStore((s) => s.cart.find((i) => i.treatmentId === treatment.id)?.qty ?? 0);
   const Icon = treatmentIcons[treatment.icon] ?? Droplet;
+  const discount = treatment.originalPricePkr && treatment.originalPricePkr > treatment.pricePkr
+    ? Math.round((1 - treatment.pricePkr / treatment.originalPricePkr) * 100) : 0;
   return (
-    <article className="card-shadow card-shadow-hover rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition">
-      <div className="flex items-start gap-3.5">
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${treatmentTints[treatment.icon] ?? "bg-teal-100 text-teal-700"}`}>
+    <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
+      <div className={`flex items-center gap-3 px-4 pb-3 pt-4 ${treatmentSoft[treatment.icon] ?? "bg-teal-50"}`}>
+        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-md ${treatmentTints[treatment.icon] ?? "from-teal-400 to-emerald-500"}`}>
           <Icon className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-extrabold leading-snug tracking-tight text-ink">{treatment.name}</h3>
-          <p className="mt-0.5 text-[12px] font-semibold text-slate-500">
-            {treatment.category} · {treatment.turnaround}
+          <p className="mt-0.5 flex items-center gap-1 text-[12px] font-semibold text-slate-500">
+            <Clock className="h-3.5 w-3.5" /> {treatment.category} · {treatment.turnaround}
           </p>
+        </div>
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          <FavoriteButton active={favorite} label={`${favorite ? "Remove" : "Save"} ${treatment.name}`} onToggle={() => toggleFavorite(treatment.id)} />
           {treatment.popular && (
-            <span className="mt-1.5 inline-block rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-sky-700">
-              Popular
-            </span>
+            <span className="rounded-full bg-deep px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">Popular</span>
           )}
         </div>
-        <FavoriteButton
-          active={favorite}
-          label={`${favorite ? "Remove" : "Save"} ${treatment.name}`}
-          onToggle={() => toggleFavorite(treatment.id)}
-        />
       </div>
-      <div className="mt-3.5 flex items-center justify-between border-t border-dashed border-teal-900/10 pt-3">
-        <p className="text-base font-extrabold text-ink">
-          {formatPkr(treatment.pricePkr)}
-          <span className="ml-1 text-[11px] font-semibold text-slate-400">est.</span>
+      <div className="flex items-center justify-between gap-2 px-4 py-3">
+        <p className="min-w-0">
+          <span className="text-base font-extrabold text-ink">{formatPkr(treatment.pricePkr)}</span>
+          {discount > 0 && (
+            <>
+              <span className="ml-1.5 text-[12px] font-semibold text-slate-400 line-through">{formatPkr(treatment.originalPricePkr!)}</span>
+              <span className="ml-1.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-100">{discount}% off</span>
+            </>
+          )}
         </p>
-        <button
-          onClick={() => addToCart(treatment.id, treatment.name)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-deep px-4 py-2.5 text-sm font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95"
-        >
+        <button onClick={() => addToCart(treatment.id, treatment.name)} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-deep/25 transition active:scale-95">
           {inCart > 0 ? <ShoppingCart className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {inCart > 0 ? `In Cart (${inCart})` : "Add to Cart"}
         </button>

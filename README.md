@@ -19,7 +19,8 @@ bookings and profile are persisted in `localStorage` via Zustand.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Small banner with search, 3 branch locations, doctors (circle pictures), 3 treatments |
+| `/` | Small banner with search + small booking buttons, categories, 3 branch locations, doctors (circle pictures), 3 treatments |
+| `/categories` | All departments (Cardiology, Dental, Eye Care…) → doctors filtered by specialty |
 | `/locations` | All 4 branches (DHA, Gulberg, Johar Town, Bahria Town Lahore) with filters |
 | `/locations/[slug]` | Branch detail: info, timings, call/directions, doctors at this branch, treatments |
 | `/doctors` | All doctors, specialty filter + search (supports `?branch=` and `?specialty=`) |
