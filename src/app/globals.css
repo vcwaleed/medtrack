@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #0b7a6e;
-  --color-brand-dark: #065f56;
-  --color-deep: #062a33;
-  --color-deep-2: #0a3d47;
-  --color-mint: #2dd4bf;
-  --color-mint-soft: #e4f6f1;
-  --color-warm: #ff8a5b;
+  --color-brand: #07957f;
+  --color-brand-dark: #056857;
+  --color-deep: #07303a;
+  --color-deep-2: #0b4a52;
+  --color-mint: #34d399;
+  --color-mint-soft: #e0f6ee;
+  --color-warm: #ff7a59;
   --color-warm-soft: #fff0e8;
   --color-accent: #0284c7;
   --color-ink: #0a2530;
-  --color-surface: #f4f8f7;
+  --color-surface: #f1f7f4;
   --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -22,9 +22,9 @@ html {
 body {
   /* Desktop backdrop around the centered 430px mobile app column */
   background:
-    radial-gradient(720px 480px at 12% -80px, rgba(45, 212, 191, 0.28), transparent 62%),
-    radial-gradient(720px 520px at 92% 110%, rgba(255, 138, 91, 0.2), transparent 62%),
-    linear-gradient(160deg, #0a3d47 0%, #062a33 55%, #041e25 100%);
+    radial-gradient(720px 480px at 12% -80px, rgba(52, 211, 153, 0.30), transparent 62%),
+    radial-gradient(720px 520px at 92% 110%, rgba(255, 122, 89, 0.20), transparent 62%),
+    linear-gradient(160deg, #0b4a52 0%, #07303a 55%, #04222a 100%);
   background-attachment: fixed;
   color: #0a2530;
   font-family: var(--font-sans);
@@ -41,10 +41,10 @@ body {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 .card-shadow {
-  box-shadow: 0 1px 2px rgba(6, 42, 51, 0.04), 0 12px 32px -16px rgba(6, 42, 51, 0.14);
+  box-shadow: 0 1px 2px rgba(7, 48, 58, 0.04), 0 12px 32px -16px rgba(7, 48, 58, 0.14);
 }
 .card-shadow-hover:hover {
-  box-shadow: 0 2px 4px rgba(6, 42, 51, 0.05), 0 20px 40px -18px rgba(6, 42, 51, 0.22);
+  box-shadow: 0 2px 4px rgba(7, 48, 58, 0.05), 0 20px 40px -18px rgba(7, 48, 58, 0.22);
 }
 
 @keyframes fade-up {

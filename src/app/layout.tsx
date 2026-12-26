@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#062A33",
+  themeColor: "#07303A",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Splash />
           <OfflineBanner />
           <Header />
-          <main className="pb-28">{children}</main>
+          <main className="pb-24">{children}</main>
           <BottomNav />
           <Toast />
         </div>
