@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { categories } from "@/data/mock";
 import { CategoryTile } from "@/components/ui/cards";
 import { EmptyState, PageHeader } from "@/components/ui/shared";
+import { t } from "@/i18n";
 
 export default function CategoriesPage() {
   const [query, setQuery] = useState("");
@@ -14,8 +15,8 @@ export default function CategoriesPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
-        title="All Categories"
-        subtitle="Choose a department to see its doctors"
+        title={t("categories.title")}
+        subtitle={t("categories.subtitle")}
       />
       <div className="px-4 pt-4">
         <label className="flex items-center gap-2 rounded-full bg-white px-4 py-3 ring-1 ring-teal-900/10">
@@ -23,8 +24,8 @@ export default function CategoriesPage() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cardiology, dental, eye…"
-            aria-label="Search categories"
+            placeholder={t("categories.searchPlaceholder")}
+            aria-label={t("categories.searchLabel")}
             className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-slate-400"
           />
         </label>
@@ -37,13 +38,13 @@ export default function CategoriesPage() {
       </div>
       {visible.length === 0 && (
         <div className="px-4 pt-4">
-          <EmptyState title="No category found" hint="Try heart, skin, dental or eye." />
+          <EmptyState title={t("categories.emptyTitle")} hint={t("categories.emptyHint")} />
         </div>
       )}
       <p className="px-4 pt-6 text-center text-[12px] leading-relaxed text-slate-400">
-        Every department is available across our Lahore branches.
+        {t("categories.footerLineOne")}
         <br />
-        Tap a category to see doctors and book in minutes.
+        {t("categories.footerLineTwo")}
       </p>
     </div>
   );

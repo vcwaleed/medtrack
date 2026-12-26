@@ -6,6 +6,7 @@ import { Check, Search, X } from "lucide-react";
 import { categories, doctors, getBranch } from "@/data/mock";
 import { DoctorRow } from "@/components/ui/cards";
 import { EmptyState, PageHeader } from "@/components/ui/shared";
+import { t } from "@/i18n";
 
 function DoctorsList() {
   const params = useSearchParams();
@@ -36,13 +37,13 @@ function DoctorsList() {
           selectedCategory
             ? selectedCategory.name
             : branch
-              ? `Doctors — ${branch.name}`
-              : "Our Doctors"
+              ? t("doctors.atBranchTitle", { name: branch.name })
+              : t("doctors.title")
         }
         subtitle={
           selectedCategory
-            ? "Selected category — tap a doctor to see full profile"
-            : "Tap a doctor picture to see full profile"
+            ? t("doctors.selectedSubtitle")
+            : t("doctors.subtitle")
         }
       />
 
@@ -60,18 +61,18 @@ function DoctorsList() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-mint">
-                Selected Category
+                {t("doctors.selectedCategory")}
               </p>
               <p className="truncate text-lg font-extrabold leading-tight tracking-tight">
                 {selectedCategory.name}
               </p>
               <p className="truncate text-[12.5px] font-medium text-teal-100/85">
-                {selectedCategory.tagline} · {visible.length} doctor{visible.length === 1 ? "" : "s"} available
+                {selectedCategory.tagline} · {t(visible.length === 1 ? "common.doctorAvailableOne" : "common.doctorAvailableMany", { count: visible.length })}
               </p>
             </div>
             <button
               onClick={() => setSpecialty("All")}
-              aria-label="Clear selected category"
+              aria-label={t("doctors.clearSelectedLabel")}
               style={{ width: 36, height: 36, minWidth: 36, minHeight: 36 }}
               className="grid shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/20 transition active:scale-90"
             >
@@ -87,8 +88,8 @@ function DoctorsList() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search doctor or specialty…"
-            aria-label="Search doctors"
+            placeholder={t("doctors.searchPlaceholder")}
+            aria-label={t("doctors.searchLabel")}
             className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-slate-400"
           />
         </label>
@@ -98,7 +99,7 @@ function DoctorsList() {
       <div
         style={{ display: "flex", overflowX: "auto" }}
         className="no-scrollbar snap-x gap-2 px-4 pb-1 pt-3.5"
-        aria-label="Categories"
+        aria-label={t("doctors.categoriesLabel")}
       >
         <button
           onClick={() => setSpecialty("All")}
@@ -107,7 +108,7 @@ function DoctorsList() {
           className={capsule(specialty === "All")}
         >
           {specialty === "All" && <Check className="h-4 w-4" strokeWidth={3} />}
-          All Doctors
+          {t("doctors.allDoctors")}
         </button>
         {doctorCategories.map((category) => {
           const active = specialty === category.specialty;
@@ -131,7 +132,7 @@ function DoctorsList() {
           <DoctorRow key={d.slug} doctor={d} />
         ))}
         {visible.length === 0 && (
-          <EmptyState title="No doctor found" hint="Try another category or search." />
+          <EmptyState title={t("doctors.emptyTitle")} hint={t("doctors.emptyHint")} />
         )}
       </div>
     </div>

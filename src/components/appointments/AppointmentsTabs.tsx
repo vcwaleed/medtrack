@@ -8,6 +8,7 @@ import { formatPkr } from "@/lib/format";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import type { Booking } from "@/types";
 import { EmptyState } from "@/components/ui/shared";
+import { t } from "@/i18n";
 
 function BookingCard({ booking }: { booking: Booking }) {
   const cancelBooking = useMedTrackStore((s) => s.cancelBooking);
@@ -28,7 +29,13 @@ function BookingCard({ booking }: { booking: Booking }) {
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-extrabold leading-snug tracking-tight text-ink">{booking.title}</h3>
             <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold capitalize ${statusStyle}`}>
-              {booking.status}
+              {t(
+                booking.status === "upcoming"
+                  ? "appointments.statusUpcoming"
+                  : booking.status === "completed"
+                    ? "appointments.statusCompleted"
+                    : "appointments.statusCancelled",
+              )}
             </span>
           </div>
           <p className="mt-0.5 text-[13px] text-slate-500">{booking.subtitle}</p>
@@ -37,7 +44,7 @@ function BookingCard({ booking }: { booking: Booking }) {
             {booking.dateLabel} · {booking.timeSlot} · {booking.visitType}
           </p>
           <p className="mt-1 text-[13px] text-slate-500">
-            Patient: <span className="font-semibold text-ink">{booking.patientName}</span>
+            {t("appointments.patient")} <span className="font-semibold text-ink">{booking.patientName}</span>
             {" · "}
             <span className="font-extrabold text-ink">{formatPkr(booking.pricePkr)}</span>
           </p>
@@ -54,13 +61,13 @@ function BookingCard({ booking }: { booking: Booking }) {
             href={`/locations/${booking.branchSlug}`}
             className="flex-1 rounded-full bg-surface py-2.5 text-center text-sm font-extrabold text-brand-dark ring-1 ring-teal-900/10 transition active:scale-[0.98]"
           >
-            View Branch
+            {t("appointments.viewBranch")}
           </Link>
           <button
             onClick={() => cancelBooking(booking.id)}
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-50 py-2.5 text-sm font-extrabold text-rose-600 ring-1 ring-rose-100 transition active:scale-[0.98]"
           >
-            <XCircle className="h-4 w-4" /> Cancel
+            <XCircle className="h-4 w-4" /> {t("appointments.cancel")}
           </button>
         </div>
       )}
@@ -79,11 +86,11 @@ export function AppointmentsTabs() {
   const list = tab === "upcoming" ? upcoming : past;
   return (
     <div>
-      <div className="grid grid-cols-2 gap-1 rounded-full bg-white p-1 ring-1 ring-teal-900/10" role="tablist" aria-label="Treatments">
+      <div className="grid grid-cols-2 gap-1 rounded-full bg-white p-1 ring-1 ring-teal-900/10" role="tablist" aria-label={t("appointments.tabsLabel")}>
         {(
           [
-            { id: "upcoming", label: `Upcoming (${upcoming.length})` },
-            { id: "past", label: `Past (${past.length})` },
+            { id: "upcoming", label: t("appointments.upcoming", { count: upcoming.length }) },
+            { id: "past", label: t("appointments.past", { count: past.length }) },
           ] as const
         ).map(({ id, label }) => (
           <button
@@ -105,14 +112,14 @@ export function AppointmentsTabs() {
         ))}
         {list.length === 0 && (
           <EmptyState
-            title={tab === "upcoming" ? "No upcoming appointments" : "No past treatments yet"}
+            title={tab === "upcoming" ? t("appointments.emptyUpcomingTitle") : t("appointments.emptyPastTitle")}
             hint={
               tab === "upcoming"
-                ? "Book a doctor or add a lab test to your cart to get started."
-                : "Completed appointments and lab reports will appear here."
+                ? t("appointments.emptyUpcomingHint")
+                : t("appointments.emptyPastHint")
             }
             actionHref={tab === "upcoming" ? "/doctors" : undefined}
-            actionLabel={tab === "upcoming" ? "Book Appointment" : undefined}
+            actionLabel={tab === "upcoming" ? t("appointments.bookAppointment") : undefined}
           />
         )}
       </div>

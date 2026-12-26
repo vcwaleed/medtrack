@@ -2,6 +2,7 @@
 
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { FavoriteButton } from "./shared";
+import { t } from "@/i18n";
 
 export function DoctorFavorite({ slug, name }: { slug: string; name: string }) {
   const favorite = useMedTrackStore((s) => s.favoriteDoctorSlugs.includes(slug));
@@ -9,7 +10,7 @@ export function DoctorFavorite({ slug, name }: { slug: string; name: string }) {
   return (
     <FavoriteButton
       active={favorite}
-      label={`${favorite ? "Remove" : "Save"} ${name}`}
+      label={t(favorite ? "common.removeItem" : "common.saveItem", { name })}
       onToggle={() => toggle(slug)}
     />
   );

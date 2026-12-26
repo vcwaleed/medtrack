@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Booking, CartItem, PatientProfile } from "@/types";
+import { t } from "@/i18n";
 
 interface MedTrackState {
   favoriteDoctorSlugs: string[];
@@ -17,7 +18,7 @@ interface MedTrackState {
   addToCart: (
     treatmentId: string,
     name: string,
-    options?: { qty?: number; dateLabel?: string; timeSlot?: string; branchSlug?: string; collection?: string },
+    options?: { qty?: number; dateLabel?: string; timeSlot?: string; branchSlug?: string; collection?: string; patientName?: string; phone?: string },
   ) => void;
   setCartQty: (treatmentId: string, qty: number) => void;
   removeFromCart: (treatmentId: string) => void;
@@ -63,11 +64,11 @@ export const useMedTrackStore = create<MedTrackState>()(
             cart: existing
               ? s.cart.map((i) =>
                   i.treatmentId === treatmentId
-                    ? { ...i, qty: i.qty + qty, dateLabel: options?.dateLabel ?? i.dateLabel, timeSlot: options?.timeSlot ?? i.timeSlot, branchSlug: options?.branchSlug ?? i.branchSlug, collection: options?.collection ?? i.collection }
+                    ? { ...i, qty: i.qty + qty, dateLabel: options?.dateLabel ?? i.dateLabel, timeSlot: options?.timeSlot ?? i.timeSlot, branchSlug: options?.branchSlug ?? i.branchSlug, collection: options?.collection ?? i.collection, patientName: options?.patientName ?? i.patientName, phone: options?.phone ?? i.phone }
                     : i,
                 )
-              : [...s.cart, { treatmentId, qty, dateLabel: options?.dateLabel, timeSlot: options?.timeSlot, branchSlug: options?.branchSlug, collection: options?.collection }],
-            toast: `${name} added to cart`,
+              : [...s.cart, { treatmentId, qty, dateLabel: options?.dateLabel, timeSlot: options?.timeSlot, branchSlug: options?.branchSlug, collection: options?.collection, patientName: options?.patientName, phone: options?.phone }],
+            toast: t("addToCart.addedToast", { name }),
           };
         }),
       setCartQty: (treatmentId, qty) =>
@@ -85,9 +86,9 @@ export const useMedTrackStore = create<MedTrackState>()(
       cancelBooking: (id) =>
         set((s) => ({
           bookings: s.bookings.map((b) => (b.id === id ? { ...b, status: "cancelled" as const } : b)),
-          toast: "Appointment cancelled",
+          toast: t("appointments.cancelledToast"),
         })),
-      updateProfile: (profile) => set({ profile, toast: "Profile saved" }),
+      updateProfile: (profile) => set({ profile, toast: t("profile.savedToast") }),
       setSearchQuery: (searchQuery) => set({ searchQuery }),
       showToast: (toast) => set({ toast }),
       clearToast: () => set({ toast: null }),

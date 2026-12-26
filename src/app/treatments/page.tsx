@@ -8,6 +8,7 @@ import { treatments } from "@/data/mock";
 import { useMedTrackStore } from "@/store/useMedTrackStore";
 import { TreatmentCard } from "@/components/ui/cards";
 import { EmptyState, PageHeader } from "@/components/ui/shared";
+import { t } from "@/i18n";
 
 function TreatmentsList() {
   const selected = useSearchParams().get("selected");
@@ -18,7 +19,7 @@ function TreatmentsList() {
     .filter((t) => `${t.name} ${t.category}`.toLowerCase().includes(query.toLowerCase()));
   return (
     <div className="animate-fade-up">
-      <PageHeader title="Treatments & Tests" subtitle="Add tests to cart and checkout in minutes" />
+      <PageHeader title={t("treatments.title")} subtitle={t("treatments.subtitle")} />
       {selected === "lab-tests" && (
         <div className="px-4 pt-4">
           <div
@@ -29,13 +30,13 @@ function TreatmentsList() {
               <Check className="h-6 w-6" strokeWidth={3} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-mint">Selected Category</p>
-              <p className="truncate text-lg font-extrabold leading-tight tracking-tight">Lab Tests</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-mint">{t("treatments.selectedCategory")}</p>
+              <p className="truncate text-lg font-extrabold leading-tight tracking-tight">{t("treatments.labTests")}</p>
               <p className="truncate text-[12.5px] font-medium text-teal-100/85">
-                Reports in hours · {treatments.length} tests available
+                {t("treatments.labTestsLine", { count: treatments.length })}
               </p>
             </div>
-            <Link href="/treatments" aria-label="Clear selected category" style={{ width: 36, height: 36, minWidth: 36, minHeight: 36 }} className="grid shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/20 transition active:scale-90">
+            <Link href="/treatments" aria-label={t("treatments.clearSelectedLabel")} style={{ width: 36, height: 36, minWidth: 36, minHeight: 36 }} className="grid shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/20 transition active:scale-90">
               <X className="h-5 w-5" />
             </Link>
           </div>
@@ -47,8 +48,8 @@ function TreatmentsList() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search CBC, MRI, Dental…"
-            aria-label="Search treatments"
+            placeholder={t("treatments.searchPlaceholder")}
+            aria-label={t("treatments.searchLabel")}
             className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-slate-400"
           />
         </label>
@@ -58,7 +59,7 @@ function TreatmentsList() {
           <TreatmentCard key={t.id} treatment={t} />
         ))}
         {visible.length === 0 && (
-          <EmptyState title="No treatment found" hint="Try another search." />
+          <EmptyState title={t("treatments.emptyTitle")} hint={t("treatments.emptyHint")} />
         )}
       </div>
     </div>

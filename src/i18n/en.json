@@ -1,0 +1,631 @@
+{
+  "addToCart": {
+    "addedToast": "{name} added to cart",
+    "browseTreatments": "Browse Treatments",
+    "confirm": "OK, Add to Cart",
+    "confirmWithPrice": "OK, Add to Cart · {price}",
+    "notFoundHint": "This treatment does not exist.",
+    "notFoundTitle": "Treatment not found",
+    "price": "Price",
+    "subtitle": "Choose date, time and branch",
+    "summary": "{category} · {turnaround}",
+    "title": "Add to Cart",
+    "total": "Total"
+  },
+  "appointments": {
+    "bookAppointment": "Book Appointment",
+    "cancel": "Cancel",
+    "cancelledToast": "Appointment cancelled",
+    "emptyPastHint": "Completed appointments and lab reports will appear here.",
+    "emptyPastTitle": "No past treatments yet",
+    "emptyUpcomingHint": "Book a doctor or add a lab test to your cart to get started.",
+    "emptyUpcomingTitle": "No upcoming appointments",
+    "past": "Past ({count})",
+    "patient": "Patient:",
+    "statusCancelled": "cancelled",
+    "statusCompleted": "completed",
+    "statusUpcoming": "upcoming",
+    "subtitle": "Your upcoming and past appointments & tests",
+    "tabsLabel": "Treatments",
+    "title": "My Treatments",
+    "upcoming": "Upcoming ({count})",
+    "viewBranch": "View Branch"
+  },
+  "book": {
+    "age": "Age",
+    "agePlaceholder": "32",
+    "bookedToast": "Appointment booked with {name} — {date}, {time}",
+    "bookingCharges": "Booking charges",
+    "confirm": "Confirm Appointment",
+    "consultationFee": "Consultation fee",
+    "gender": "Gender",
+    "inPerson": "In-Person",
+    "inPersonHint": "At hospital branch",
+    "notFoundHint": "This doctor profile does not exist.",
+    "notFoundTitle": "Doctor not found",
+    "payAtHospital": "Pay at hospital",
+    "reason": "Reason for Visit (optional)",
+    "reasonPlaceholder": "e.g. Chest pain, fever, follow-up…",
+    "subtitle": "Fill patient details to confirm",
+    "title": "Book Appointment",
+    "videoConsultation": "Video Consultation",
+    "videoHint": "From home",
+    "viewDoctors": "View Doctors",
+    "visitType": "Visit Type"
+  },
+  "cart": {
+    "browseTreatments": "Browse Treatments",
+    "confirmOrder": "Confirm Order",
+    "confirmOrderWithPrice": "Confirm Order · {price}",
+    "discount": "Discount",
+    "discountNote": "(10% over Rs 5,000)",
+    "emptyHint": "Add lab tests or treatments and they will appear here for checkout.",
+    "emptyTitle": "Your cart is empty",
+    "orderConfirmedMany": "Order confirmed — {count} tests booked for {date}, {time}",
+    "orderConfirmedOne": "Order confirmed — {count} test booked for {date}, {time}",
+    "patientDetails": "Patient Details",
+    "subtitle": "Lab tests & treatments checkout",
+    "subtotal": "Subtotal",
+    "title": "Cart",
+    "totalToPay": "Total to pay"
+  },
+  "categories": {
+    "availableLine": "{countLabel} available · {tagline}",
+    "bookInMinutes": "Book in minutes",
+    "emptyHint": "Try heart, skin, dental or eye.",
+    "emptyTitle": "No category found",
+    "footerLineOne": "Every department is available across our Lahore branches.",
+    "footerLineTwo": "Tap a category to see doctors and book in minutes.",
+    "searchLabel": "Search categories",
+    "searchPlaceholder": "Search cardiology, dental, eye…",
+    "seeAllCount": "{count} categories",
+    "subtitle": "Choose a department to see its doctors",
+    "taglineLine": "{tagline} · {bookInMinutes}",
+    "title": "Categories"
+  },
+  "common": {
+    "availableDate": "Available Date",
+    "availableTime": "Available Time",
+    "branchOption": "{name} — {area}",
+    "brandFirst": "Med",
+    "brandSecond": "Track",
+    "cancel": "Cancel",
+    "city": "Lahore",
+    "clear": "Clear",
+    "close": "Close",
+    "collection": "Collection",
+    "currency": "Rs",
+    "decreaseQuantity": "Decrease quantity",
+    "dismiss": "Dismiss",
+    "distanceAway": "{distance} km away",
+    "distanceKm": "{distance} km",
+    "doctorAvailableMany": "{count} doctors available",
+    "doctorAvailableOne": "{count} doctor available",
+    "doctorCountMany": "{count} doctors",
+    "doctorCountOne": "{count} doctor",
+    "eachPrice": "({price} each)",
+    "errorAge": "Please enter a valid age.",
+    "errorPatientName": "Please enter the patient name.",
+    "errorPhone": "Please enter a valid phone number.",
+    "free": "FREE",
+    "fullNamePlaceholder": "Full name",
+    "genderFemale": "Female",
+    "genderMale": "Male",
+    "genderOther": "Other",
+    "goBack": "Go back",
+    "homeCollection": "Home Collection",
+    "hospital": "Hospital",
+    "hospitalBranch": "Hospital Branch",
+    "hospitalFull": "MedTrack Hospital",
+    "increaseQuantity": "Increase quantity",
+    "loading": "Loading",
+    "moreCount": "+{count} more",
+    "offPercent": "{percent}% off",
+    "patientName": "Patient Name",
+    "phoneNumber": "Phone Number",
+    "phonePlaceholder": "03xx xxxxxxx",
+    "quantity": "Quantity",
+    "ratedBadge": "★ {rating} rated",
+    "remove": "Remove",
+    "removeFromCart": "Remove {name}",
+    "removeItem": "Remove {name}",
+    "reviewsCount": "{count} reviews",
+    "save": "Save",
+    "saveItem": "Save {name}",
+    "seeAll": "See all",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "separator": " · ",
+    "timesQuantity": "{name} × {qty}",
+    "today": "Today",
+    "version": "MedTrack Hospital · v{version}",
+    "viewItem": "View {name}",
+    "visitLab": "Visit Lab",
+    "yearsExperience": "{years} yrs exp",
+    "yearsShort": "{years} yrs"
+  },
+  "data": {
+    "branches": {
+      "bahria-town-lahore": {
+        "address": "Sector C Commercial, Bahria Town, Lahore",
+        "area": "Sector C, Bahria Town",
+        "name": "Bahria Town Lahore",
+        "services": [
+          "OPD",
+          "Lab",
+          "Home Sample",
+          "Vaccination",
+          "Pharmacy"
+        ],
+        "timing": "8:00 AM – 10:00 PM"
+      },
+      "dha-lahore": {
+        "address": "Sector C, DHA Phase 5, Lahore",
+        "area": "DHA Phase 5",
+        "name": "DHA Lahore",
+        "services": [
+          "Emergency",
+          "OPD",
+          "Lab",
+          "MRI",
+          "Pharmacy",
+          "ICU"
+        ],
+        "timing": "Open 24 hours"
+      },
+      "gulberg-lahore": {
+        "address": "Main Boulevard, Gulberg III, Lahore",
+        "area": "Main Boulevard, Gulberg III",
+        "name": "Gulberg Lahore",
+        "services": [
+          "Emergency",
+          "OPD",
+          "Lab",
+          "Ultrasound",
+          "Pharmacy"
+        ],
+        "timing": "Open 24 hours"
+      },
+      "johar-town-lahore": {
+        "address": "Khokhar Chowk, Johar Town, Lahore",
+        "area": "Khokhar Chowk, Johar Town",
+        "name": "Johar Town Lahore",
+        "services": [
+          "OPD",
+          "Lab",
+          "X-Ray",
+          "Dental",
+          "Physiotherapy"
+        ],
+        "timing": "8:00 AM – 11:00 PM"
+      }
+    },
+    "categories": {
+      "cardiology": {
+        "name": "Cardiology",
+        "specialty": "Cardiologist",
+        "tagline": "Heart care & ECG"
+      },
+      "dental": {
+        "name": "Dental",
+        "specialty": "Dental Surgeon",
+        "tagline": "Teeth & gums"
+      },
+      "dermatology": {
+        "name": "Dermatology",
+        "specialty": "Dermatologist",
+        "tagline": "Skin, hair & acne"
+      },
+      "eye-care": {
+        "name": "Eye Care",
+        "specialty": "Ophthalmologist",
+        "tagline": "Vision & cataract"
+      },
+      "general-physician": {
+        "name": "General Physician",
+        "specialty": "General Physician",
+        "tagline": "Everyday illness"
+      },
+      "gynecology": {
+        "name": "Gynecology",
+        "specialty": "Gynecologist",
+        "tagline": "Women's health"
+      },
+      "lab-tests": {
+        "name": "Lab Tests",
+        "specialty": "",
+        "tagline": "Reports in hours"
+      },
+      "neurology": {
+        "name": "Neurology",
+        "specialty": "Neurologist",
+        "tagline": "Brain & nerves"
+      },
+      "orthopedics": {
+        "name": "Orthopedics",
+        "specialty": "Orthopedic Surgeon",
+        "tagline": "Bones & joints"
+      },
+      "pediatrics": {
+        "name": "Pediatrics",
+        "specialty": "Pediatrician",
+        "tagline": "Children & newborns"
+      }
+    },
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "doctors": {
+      "dr-ali-hassan": {
+        "about": "Dental surgeon for painless root canals, crowns, implants and complete family dental care.",
+        "name": "Dr. Ali Hassan",
+        "nextSlot": "Today, 3:30 PM",
+        "specialty": "Dental Surgeon"
+      },
+      "dr-ayesha-khan": {
+        "about": "Consultant cardiologist specialising in preventive heart care, hypertension and echocardiography. Known for clear, unhurried consultations.",
+        "name": "Dr. Ayesha Khan",
+        "nextSlot": "Today, 4:30 PM",
+        "specialty": "Cardiologist"
+      },
+      "dr-bilal-ahmed": {
+        "about": "General physician for everyday illness, diabetes and blood-pressure management, with a focus on practical lifestyle plans.",
+        "name": "Dr. Bilal Ahmed",
+        "nextSlot": "Today, 6:00 PM",
+        "specialty": "General Physician"
+      },
+      "dr-fatima-noor": {
+        "about": "Dermatologist treating acne, eczema, hair fall and pigmentation with evidence-based skin care routines.",
+        "name": "Dr. Fatima Noor",
+        "nextSlot": "Tomorrow, 11:00 AM",
+        "specialty": "Dermatologist"
+      },
+      "dr-hira-shahid": {
+        "about": "Gynecologist providing antenatal care, ultrasound guidance and women's health consultations in a comfortable setting.",
+        "name": "Dr. Hira Shahid",
+        "nextSlot": "Tomorrow, 2:00 PM",
+        "specialty": "Gynecologist"
+      },
+      "dr-mariam-aslam": {
+        "about": "Eye specialist for cataract, LASIK assessment, diabetic eye screening and children's vision care.",
+        "name": "Dr. Mariam Aslam",
+        "nextSlot": "Tomorrow, 10:00 AM",
+        "specialty": "Ophthalmologist"
+      },
+      "dr-omar-farooq": {
+        "about": "Orthopedic surgeon for joint pain, sports injuries and fracture care, from physiotherapy-first plans to surgery when needed.",
+        "name": "Dr. Omar Farooq",
+        "nextSlot": "Today, 7:30 PM",
+        "specialty": "Orthopedic Surgeon"
+      },
+      "dr-sana-iqbal": {
+        "about": "Neurologist treating migraine, epilepsy, stroke follow-up and nerve pain with careful, detailed assessments.",
+        "name": "Dr. Sana Iqbal",
+        "nextSlot": "Today, 5:45 PM",
+        "specialty": "Neurologist"
+      },
+      "dr-usman-tariq": {
+        "about": "Pediatrician for newborn care, vaccination schedules and childhood illness, loved by parents for patient explanations.",
+        "name": "Dr. Usman Tariq",
+        "nextSlot": "Today, 5:15 PM",
+        "specialty": "Pediatrician"
+      }
+    },
+    "hospital": {
+      "city": "Lahore",
+      "name": "MedTrack Hospital",
+      "tagline": "One hospital, four branches across Lahore"
+    },
+    "pastTreatments": {
+      "past-1": {
+        "dateLabel": "Sat, 20 Dec 2026",
+        "reportStatus": "Report ready",
+        "subtitle": "Blood Test · DHA Lahore",
+        "title": "Complete Blood Count (CBC)",
+        "visitType": "Visit Lab"
+      },
+      "past-2": {
+        "dateLabel": "Tue, 16 Dec 2026",
+        "reportStatus": "Prescription saved",
+        "subtitle": "General Physician · Gulberg Lahore",
+        "title": "Dr. Bilal Ahmed",
+        "visitType": "In-Person"
+      },
+      "past-3": {
+        "dateLabel": "Fri, 5 Dec 2026",
+        "reportStatus": "Report ready",
+        "subtitle": "Blood Test · DHA Lahore",
+        "title": "HbA1c (Diabetes Test)",
+        "visitType": "Home Collection"
+      }
+    },
+    "treatments": {
+      "cbc": {
+        "category": "Blood Test",
+        "name": "Complete Blood Count (CBC)",
+        "turnaround": "Reports in 6 hrs"
+      },
+      "dental": {
+        "category": "Dental",
+        "name": "Dental Checkup",
+        "turnaround": "Same-day slot"
+      },
+      "hba1c": {
+        "category": "Blood Test",
+        "name": "HbA1c (Diabetes Test)",
+        "turnaround": "Reports in 8 hrs"
+      },
+      "home-sample": {
+        "category": "At Home",
+        "name": "Home Sample Collection",
+        "turnaround": "Pickup in 2 hrs"
+      },
+      "mri": {
+        "category": "Imaging",
+        "name": "MRI Scan",
+        "turnaround": "Reports in 24 hrs"
+      },
+      "physio": {
+        "category": "Therapy",
+        "name": "Physiotherapy Session",
+        "turnaround": "Same-day slot"
+      },
+      "ultrasound": {
+        "category": "Imaging",
+        "name": "Ultrasound Abdomen",
+        "turnaround": "Reports in 4 hrs"
+      },
+      "vaccination": {
+        "category": "Preventive",
+        "name": "Vaccination",
+        "turnaround": "Walk-in available"
+      }
+    }
+  },
+  "doctorDetail": {
+    "about": "About",
+    "availableAt": "Available At",
+    "bookAppointment": "Book Appointment",
+    "consultationFee": "Consultation fee",
+    "experience": "Experience",
+    "patients": "Patients",
+    "rating": "Rating",
+    "ratingReviews": "★ {rating} · {count} reviews",
+    "schedule": "Schedule",
+    "title": "Doctor Profile",
+    "typicalSlots": "Typical slots: {slots} … · Next available:"
+  },
+  "doctors": {
+    "allDoctors": "All Doctors",
+    "atBranchTitle": "Doctors — {name}",
+    "availableToday": "Available Today",
+    "bookNow": "Book Now",
+    "categoriesLabel": "Categories",
+    "clearSelectedLabel": "Clear selected category",
+    "emptyHint": "Try another category or search.",
+    "emptyTitle": "No doctor found",
+    "fee": "Fee",
+    "searchLabel": "Search doctors",
+    "searchPlaceholder": "Search doctor or specialty…",
+    "selectedCategory": "Selected Category",
+    "selectedSubtitle": "Selected category — tap a doctor to see full profile",
+    "subtitle": "Tap a doctor picture to see full profile",
+    "title": "Doctors"
+  },
+  "footer": {
+    "branches": "DHA · Gulberg · Johar Town · Bahria Town, Lahore",
+    "madeBy": "Made by",
+    "madeByName": "talhawaleed.online",
+    "note": "Frontend demo with mock data. Backend comes next.",
+    "terms": "Terms & Conditions"
+  },
+  "header": {
+    "noNotifications": "No new notifications. Your appointments will appear here.",
+    "notifications": "Notifications",
+    "openCart": "Open cart",
+    "openProfileOf": "Open profile of {name}"
+  },
+  "home": {
+    "bannerSubtitle": "MedTrack Hospital — 4 branches across Lahore.",
+    "bannerTitle": "Book doctors & lab tests in minutes",
+    "bookAppointment": "Book Appointment",
+    "bookLabTest": "Book Lab Test",
+    "categories": "Categories",
+    "doctorPhotoAlt": "MedTrack Hospital doctor",
+    "doctors": "Doctors",
+    "footerBranches": "DHA · Gulberg · Johar Town · Bahria Town, Lahore",
+    "footerNote": "Frontend demo with mock data. Backend comes next.",
+    "greeting": "Assalam-o-Alaikum",
+    "locations": "Locations",
+    "noBranchHint": "Try DHA, Gulberg or Johar Town.",
+    "noBranchTitle": "No branch matches your search",
+    "noDoctorHint": "Try a name or specialty like Cardiologist.",
+    "noDoctorTitle": "No doctor matches your search",
+    "noTreatmentHint": "Try CBC, MRI or Dental.",
+    "noTreatmentTitle": "No treatment matches your search",
+    "searchLabel": "Search doctors, branches and tests",
+    "searchPlaceholder": "Search doctor, branch, test…",
+    "treatments": "Treatments"
+  },
+  "install": {
+    "button": "Install App",
+    "dismissLabel": "Dismiss install banner",
+    "message": "for faster booking.",
+    "title": "Install MedTrack",
+    "toast": "To install: open your browser menu and tap “Add to Home Screen”."
+  },
+  "locations": {
+    "bookAtBranch": "Book Appointment at {name}",
+    "branchSubtitle": "MedTrack Hospital branch",
+    "call": "Call",
+    "closed": "Closed",
+    "directions": "Directions",
+    "doctors": "Doctors",
+    "doctorsHereCount": "{count} doctors here",
+    "emptyHint": "Try another filter.",
+    "emptyTitle": "No branch found",
+    "filter24x7": "24/7 Open",
+    "filterAll": "All Branches",
+    "filterEmergency": "Emergency",
+    "filterLab": "With Lab",
+    "flagship": "Flagship",
+    "mapsQuery": "MedTrack Hospital {address}",
+    "open24x7": "24/7",
+    "openNow": "Open Now",
+    "subtitle": "MedTrack Hospital branches in Lahore",
+    "title": "Locations",
+    "treatments": "Treatments",
+    "view": "View",
+    "viewBranch": "View Branch"
+  },
+  "meta": {
+    "appName": "MedTrack",
+    "authorName": "Talha Waleed",
+    "authorUrl": "https://talhawaleed.online",
+    "creator": "talhawaleed.online",
+    "description": "MedTrack Hospital Lahore: DHA, Gulberg, Johar Town and Bahria Town branches. Book doctor appointments and lab tests from your phone.",
+    "keywords": [
+      "MedTrack Hospital",
+      "hospital Lahore",
+      "book doctor appointment Lahore",
+      "lab tests Lahore",
+      "DHA Lahore hospital",
+      "Gulberg hospital",
+      "Johar Town hospital",
+      "Bahria Town hospital",
+      "online appointment Pakistan",
+      "home sample collection Lahore"
+    ],
+    "locale": "en-GB",
+    "numberLocale": "en-PK",
+    "ogAlt": "MedTrack Hospital Lahore — book doctor appointments and lab tests online",
+    "siteName": "MedTrack Hospital",
+    "title": "MedTrack Hospital — Book Appointments & Lab Tests",
+    "titleTemplate": "%s | MedTrack Hospital Lahore"
+  },
+  "nav": {
+    "bookings": "Bookings",
+    "cart": "Cart",
+    "doctors": "Doctors",
+    "home": "Home",
+    "locations": "Locations",
+    "mainLabel": "Main",
+    "profile": "Profile"
+  },
+  "offline": {
+    "message": "You are offline — saved favorites, cart and bookings are still available."
+  },
+  "profile": {
+    "age": "Age",
+    "blood": "Blood",
+    "city": "City",
+    "editLabel": "Edit profile",
+    "editTitle": "Edit Profile",
+    "email": "Email",
+    "favorites": "Favorites",
+    "fullName": "Full Name",
+    "gender": "Gender",
+    "inCart": "In Cart",
+    "menuAppointments": "My Appointments",
+    "menuBranches": "Locations",
+    "menuCart": "My Cart",
+    "menuFindDoctor": "Find a Doctor",
+    "menuLabel": "Profile menu",
+    "menuTerms": "Terms & Conditions",
+    "menuTreatments": "Treatments",
+    "myTreatments": "My Treatments",
+    "phone": "Phone",
+    "saveProfile": "Save Profile",
+    "savedToast": "Profile saved",
+    "subtitle": "Patient information & treatments",
+    "title": "Profile",
+    "upcoming": "Upcoming",
+    "yearsGender": "{age} yrs · {gender}"
+  },
+  "seo": {
+    "addDescription": "Book {name} at MedTrack Hospital Lahore — choose date, time and branch, visit the lab or get home collection.",
+    "addTitle": "Book {name}",
+    "appointmentsDescription": "Your upcoming and past MedTrack Hospital appointments and treatments.",
+    "appointmentsTitle": "My Appointments",
+    "branchDescription": "MedTrack Hospital {name}: {address}. {timing}. Doctors, services and lab tests at this branch.",
+    "branchTitle": "{name} Branch",
+    "cartDescription": "Review your selected lab tests and confirm your MedTrack Hospital booking.",
+    "cartTitle": "Your Cart",
+    "categoriesDescription": "Cardiology, dermatology, pediatrics, dental, eye care and more at MedTrack Hospital Lahore.",
+    "categoriesTitle": "Medical Categories",
+    "doctorDescription": "Book an appointment with {name}, {specialty} at MedTrack Hospital Lahore. Fee {fee}, rated {rating}.",
+    "doctorTitle": "{name} — {specialty} in Lahore",
+    "doctorsDescription": "Browse MedTrack Hospital doctors across DHA, Gulberg, Johar Town and Bahria Town Lahore. Check fees, ratings and book an appointment online.",
+    "doctorsTitle": "Find a Doctor in Lahore",
+    "locationsDescription": "MedTrack Hospital branches in DHA, Gulberg, Johar Town and Bahria Town Lahore — timings, services, directions and doctors at each branch.",
+    "locationsTitle": "Hospital Locations in Lahore",
+    "profileDescription": "Your MedTrack Hospital patient profile, appointments and treatments.",
+    "profileTitle": "Your Profile",
+    "termsDescription": "Terms and conditions for booking doctor appointments and lab tests with MedTrack Hospital Lahore.",
+    "termsTitle": "Terms & Conditions",
+    "treatmentsDescription": "Book lab tests and treatments at MedTrack Hospital Lahore with visit-lab or home sample collection. Transparent PKR prices.",
+    "treatmentsTitle": "Lab Tests & Treatments"
+  },
+  "splash": {
+    "subtitle": "Hospital · Lahore"
+  },
+  "terms": {
+    "emergencyBody": "This service is not for emergencies. If you or someone near you needs urgent medical help, please call your nearest branch or go to the nearest emergency department immediately.",
+    "emergencyTitle": "Medical emergency?",
+    "intro": "Welcome to MedTrack Hospital. By using this website or app to book a doctor appointment or a lab test, you agree to the terms below. Please read them carefully.",
+    "sections": [
+      {
+        "body": "Appointment times shown on this site are requested slots. Your appointment is confirmed only after the branch confirms it by phone or message. Please arrive at least 15 minutes before your time and bring your CNIC and previous medical reports, if any. If a doctor is delayed or unavailable due to an emergency, the branch may reschedule your appointment and will inform you.",
+        "heading": "1. Appointments"
+      },
+      {
+        "body": "Lab test prices shown include the test charges; home sample collection may carry an additional fee shown at booking. Some tests need fasting or special preparation — the lab will inform you before collection. Report delivery times are estimates and can vary by test. Please check your name, age and phone number on the report and inform the branch immediately if anything is wrong.",
+        "heading": "2. Lab Tests & Home Collection"
+      },
+      {
+        "body": "Fees are payable at the branch or as instructed at booking, unless online payment is offered. You may cancel or reschedule an appointment free of charge up to 2 hours before the booked time. If a paid test is cancelled before the sample is collected, the amount will be refunded or adjusted against a future booking. Charges for a sample already collected or a consultation already done are not refundable.",
+        "heading": "3. Payments, Refunds & Cancellation"
+      },
+      {
+        "body": "Information on this site is for general guidance only and is not medical advice. It does not replace a doctor's examination, diagnosis or treatment. Always follow your treating doctor's advice, and never delay seeking medical care because of something you read here. In an emergency, contact the nearest emergency department at once.",
+        "heading": "4. Medical Disclaimer"
+      },
+      {
+        "body": "You are responsible for giving correct information — patient name, age, phone number and medical history. Wrong information can delay your appointment or affect your reports. Please keep your booking details private and inform us if your phone number changes.",
+        "heading": "5. Your Responsibilities"
+      },
+      {
+        "body": "We use your information only to manage your appointments, lab tests and reports, and to contact you about them. We do not sell your personal or medical data. Medical records are shared only with your treating team, or with others when you ask us to or when the law requires it.",
+        "heading": "6. Privacy of Your Data"
+      },
+      {
+        "body": "MedTrack Hospital may update these terms, prices or services at any time. The version published on this page at the time of your booking applies to that booking. Continued use of the site after a change means you accept the updated terms.",
+        "heading": "7. Changes to These Terms"
+      }
+    ],
+    "subtitle": "MedTrack Hospital, Lahore",
+    "title": "Terms & Conditions",
+    "updated": "Last updated: 26 December 2026"
+  },
+  "treatments": {
+    "addToCart": "Add to Cart",
+    "clearSelectedLabel": "Clear selected category",
+    "emptyHint": "Try another search.",
+    "emptyTitle": "No treatment found",
+    "inCart": "In Cart ({count})",
+    "labTests": "Lab Tests",
+    "labTestsLine": "Reports in hours · {count} tests available",
+    "popular": "Popular",
+    "searchLabel": "Search treatments",
+    "searchPlaceholder": "Search CBC, MRI, Dental…",
+    "selectedCategory": "Selected Category",
+    "subtitle": "Add tests to cart and checkout in minutes",
+    "title": "Treatments"
+  }
+}

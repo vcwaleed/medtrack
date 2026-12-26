@@ -1,5 +1,7 @@
+import { t, translations } from "@/i18n";
+
 export function formatPkr(amount: number): string {
-  return `Rs ${amount.toLocaleString("en-PK")}`;
+  return `${t("common.currency")} ${amount.toLocaleString(translations.meta.numberLocale)}`;
 }
 
 export interface DayOption {
@@ -11,13 +13,13 @@ export interface DayOption {
 
 export function nextDays(count: number): DayOption[] {
   const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("en-GB", opts).format(d);
+    new Intl.DateTimeFormat(translations.meta.locale, opts).format(d);
   return Array.from({ length: count }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() + i);
     return {
       label: `${fmt(d, { weekday: "short" })}, ${fmt(d, { day: "numeric", month: "short", year: "numeric" })}`,
-      weekday: i === 0 ? "Today" : fmt(d, { weekday: "short" }),
+      weekday: i === 0 ? t("common.today") : fmt(d, { weekday: "short" }),
       dayNum: fmt(d, { day: "numeric" }),
       month: fmt(d, { month: "short" }),
     };
