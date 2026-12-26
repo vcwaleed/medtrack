@@ -104,7 +104,7 @@ export default async function LocationDetailPage({
         </div>
       </section>
 
-      <div className="sticky bottom-[5.25rem] z-30 px-4 pt-6">
+      <div style={{ bottom: 84 }} className="sticky bottom-[5.25rem] z-30 px-4 pt-6">
         <Link
           href={`/doctors?branch=${branch.slug}`}
           className="flex items-center justify-center gap-2 rounded-full bg-warm py-4 text-[15px] font-extrabold text-white shadow-xl shadow-warm/35 transition active:scale-[0.98]"

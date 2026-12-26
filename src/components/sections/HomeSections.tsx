@@ -34,7 +34,7 @@ export function HomeSections() {
     <>
       {/* Small banner */}
       <section className="animate-fade-up px-4 pt-2">
-        <div className="relative overflow-hidden rounded-[1.9rem] bg-gradient-to-br from-deep via-deep-2 to-brand p-4.5 text-white shadow-xl shadow-deep/25">
+        <div style={{ borderRadius: 30 }} className="relative overflow-hidden rounded-[1.9rem] bg-gradient-to-br from-deep via-deep-2 to-brand p-4.5 text-white shadow-xl shadow-deep/25">
           <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-16 h-44 w-44 rounded-full bg-mint/30 blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-warm/20 blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute right-24 top-3 grid grid-cols-4 gap-1.5 opacity-30">
@@ -115,6 +115,7 @@ export function HomeSections() {
         <div className="relative">
           <div
             data-testid="category-capsule-scroll"
+            style={{ display: "flex", overflowX: "auto", scrollbarWidth: "none" }}
             className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-px-4 px-4 pb-3 pt-1"
           >
             {categories.map((category) => (

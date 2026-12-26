@@ -17,7 +17,7 @@ export function Splash() {
   }, []);
   if (!visible) return null;
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center bg-deep" aria-hidden="true">
+    <div style={{ zIndex: 70 }} className="fixed inset-0 z-[70] grid place-items-center bg-deep" aria-hidden="true">
       <div className="flex flex-col items-center gap-4">
         <span className="animate-splash grid h-20 w-20 place-items-center rounded-[1.75rem] bg-gradient-to-br from-brand to-mint text-white shadow-lg shadow-mint/30">
           <HeartPulse className="h-10 w-10" />
@@ -47,7 +47,7 @@ export function Toast() {
   }, [toast, clearToast]);
   if (!toast) return null;
   return (
-    <div className="animate-toast fixed bottom-24 left-1/2 z-[60] flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 text-sm font-medium text-white shadow-xl ring-1 ring-white/10">
+    <div style={{ width: "calc(100% - 2rem)", maxWidth: 398, zIndex: 60 }} className="animate-toast fixed bottom-24 left-1/2 z-[60] flex w-[calc(100%-2rem)] max-w-[398px] -translate-x-1/2 items-start gap-3 rounded-3xl bg-deep px-4 py-3.5 text-sm font-medium text-white shadow-xl ring-1 ring-white/10">
       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" />
       <p className="flex-1 leading-snug">{toast}</p>
       <button onClick={clearToast} aria-label="Dismiss" className="text-slate-400 transition hover:text-white">

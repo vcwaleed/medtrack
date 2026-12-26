@@ -64,9 +64,10 @@ export function CategoryTile({ category, wide = false }: { category: Category; w
     return (
       <Link
         href={categoryHref(category)}
+        style={{ minHeight: 72, borderRadius: 999 }}
         className="card-shadow card-shadow-hover group flex min-h-[4.5rem] items-center gap-3 rounded-full bg-white py-2 pl-2 pr-3 ring-1 ring-teal-900/5 transition active:scale-[0.99]"
       >
-        <span className={`grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
+        <span style={{ width: 52, height: 52, minWidth: 52, minHeight: 52 }} className={`grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
           <Icon className="h-6 w-6" />
         </span>
         <span className="min-w-0 flex-1">
@@ -87,9 +88,10 @@ export function CategoryTile({ category, wide = false }: { category: Category; w
   return (
     <Link
       href={categoryHref(category)}
+      style={{ height: 52, minHeight: 52, borderRadius: 999 }}
       className="card-shadow card-shadow-hover group inline-flex h-[52px] shrink-0 snap-start items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 ring-1 ring-teal-900/5 transition active:scale-[0.97]"
     >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
+      <span style={{ width: 40, height: 40, minWidth: 40, minHeight: 40 }} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ring-1 transition-transform group-hover:scale-105 ${tint}`}>
         <Icon className="h-5 w-5" />
       </span>
       <span className="min-w-0">
@@ -109,6 +111,7 @@ export function CategorySeeAllCapsule({ total }: { total: number }) {
   return (
     <Link
       href="/categories"
+      style={{ height: 52, minHeight: 52, borderRadius: 999 }}
       className="group inline-flex h-[52px] shrink-0 snap-start items-center gap-2.5 rounded-full bg-deep py-1.5 pl-4 pr-1.5 text-white shadow-md shadow-deep/25 transition active:scale-[0.97]"
     >
       <span>
@@ -128,9 +131,9 @@ export function CategorySeeAllCapsule({ total }: { total: number }) {
 
 export function BranchCard({ branch }: { branch: Branch }) {
   return (
-    <Link href={`/locations/${branch.slug}`} className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]">
+    <Link href={`/locations/${branch.slug}`} style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover block rounded-[1.6rem] bg-white p-4 ring-1 ring-teal-900/5 transition active:scale-[0.99]">
       <div className="flex items-start gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white shadow-md shadow-brand/25">
+        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-deep to-brand text-white shadow-md shadow-brand/25">
           <Building2 className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
@@ -169,7 +172,7 @@ export function DoctorRow({ doctor }: { doctor: Doctor }) {
   const toggleFavorite = useMedTrackStore((s) => s.toggleFavoriteDoctor);
   const availableToday = doctor.nextSlot.toLowerCase().startsWith("today");
   return (
-    <article className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
+    <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover relative overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand to-mint" />
       <div className="p-4 pl-5">
         <div className="flex items-start gap-3.5">
@@ -226,9 +229,9 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
   const discount = treatment.originalPricePkr && treatment.originalPricePkr > treatment.pricePkr
     ? Math.round((1 - treatment.pricePkr / treatment.originalPricePkr) * 100) : 0;
   return (
-    <article className="card-shadow card-shadow-hover overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
+    <article style={{ borderRadius: 26 }} className="card-shadow card-shadow-hover overflow-hidden rounded-[1.6rem] bg-white ring-1 ring-teal-900/5 transition">
       <div className={`flex items-center gap-3 px-4 pb-3 pt-4 ${treatmentSoft[treatment.icon] ?? "bg-teal-50"}`}>
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-md ${treatmentTints[treatment.icon] ?? "from-teal-400 to-emerald-500"}`}>
+        <span style={{ width: 48, height: 48, minWidth: 48, minHeight: 48 }} className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-md ${treatmentTints[treatment.icon] ?? "from-teal-400 to-emerald-500"}`}>
           <Icon className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">

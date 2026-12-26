@@ -21,9 +21,10 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Main"
+      style={{ maxWidth: 430, width: "100%" }}
       className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 border-t border-teal-900/10 bg-white/95 shadow-[0_-8px_30px_rgba(7,48,58,0.08)] backdrop-blur-xl"
     >
-      <div className="flex items-stretch px-1 pb-[env(safe-area-inset-bottom)]">
+      <div style={{ paddingBottom: "env(safe-area-inset-bottom)" }} className="flex items-stretch px-1 pb-[env(safe-area-inset-bottom)]">
         {items.map(({ href, label, icon: Icon, badge }) => {
           const active = isActive(href);
           return (

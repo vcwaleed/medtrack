@@ -26,7 +26,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         {/* Mobile PWA shell: fixed 430px app column, centered on larger screens */}
-        <div className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-surface shadow-[0_0_60px_rgba(6,42,51,0.25)] ring-1 ring-teal-900/10">
+        {/* Inline maxWidth: shell stays 430px even if a stale stylesheet is cached */}
+        <div style={{ maxWidth: 430, width: "100%", marginInline: "auto", minHeight: "100dvh" }} className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-surface shadow-[0_0_60px_rgba(6,42,51,0.25)] ring-1 ring-teal-900/10">
           <Splash />
           <OfflineBanner />
           <Header />
